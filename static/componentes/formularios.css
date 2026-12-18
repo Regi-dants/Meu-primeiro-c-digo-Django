@@ -1,0 +1,132 @@
+/* FORMULARIOS */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+.field.full {
+    grid-column: 1/-1
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #475569
+}
+
+.field input,
+.field select,
+.field textarea {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    background: white
+}
+
+.field textarea {
+    min-height: 90px;
+    resize: vertical
+}
+
+.notice {
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #fff8db;
+    color: #7a5b00;
+    border: 1px solid #f2d36b;
+    margin-bottom: 15px
+}
+
+
+.form-container {
+    background-color: rgb(240, 239, 239);
+    justify-self: center;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 2px 2px 10px black;
+}
+
+
+.col-md-6 {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.form-control {
+    padding: 5px;
+    padding-left: 5px;
+    width: 600px;
+    border-radius: 20px;
+}
+
+.adicionar {
+    background-color: rgb(5, 249, 123);
+
+    color: white;
+    padding: 5px;
+    margin-right: 10px;
+    box-shadow: 1px 1px 1px black;
+    cursor: pointer;
+}
+
+.voltar {
+    background-color: rgba(247, 5, 5, 0.968);
+
+    color: rgb(234, 232, 232);
+    padding: 5px 15px 5px 15px;
+    box-shadow: 1px 1px 1px black;
+
+}
+
+.acoes- {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+}
+
+#id_descricao{
+    margin-top: 5px;
+}
+
+.produto-form {
+    padding: 20px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.produto-form h4 {
+    margin-bottom: 15px;
+}
+
+.remover-produto {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #dc3545;
+    color: white;
+    cursor: pointer;
+}
+
+#adicionar-produto {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #198754;
+    color: white;
+    cursor: pointer;
+}
+
+.visu_h4{
+    margin:20px 0px 15px 50px;
+}

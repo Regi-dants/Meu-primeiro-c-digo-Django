@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisas - Sistema Financeiro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/acoes.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+<link rel="stylesheet" href="{% static 'paginas/empresas.css' %}">
+</head>
+
+<body data-protegida="true">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+        <nav class="menu">
+            <a class="menu-item" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item active" href="{% url 'pesquisas' %}"><i
+                    class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas
+                Fiscais</a>
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+    </aside>
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="content container">
+            <div class="page-head">
+                <a href="{% url 'empresas' %}" class="btn btn-secondary">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar
+                </a>
+
+                <h2>Informações da Empresa</h2>
+            </div>
+
+            <!-- DADOS DA EMPRESA -->
+            <section class="box empresa-dados">
+                <div class="empresa-identificacao">
+                    <div class="empresa-titulo">
+                        <i class="fa-solid fa-building"></i>
+                        <h3>{{ empresa.nome }}</h3>
+                    </div>
+
+                    {% if empresa.situacao == 'A' %}
+                    <span class="empresa-status status-adimplente">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Adimplente
+                    </span>
+                    {% else %}
+                    <span class="empresa-status status-inadimplente">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        Inadimplente
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="empresa-info-grid">
+                    <div class="empresa-info-item">
+                        <strong>Responsável</strong>
+                        <span>{{ empresa.responsavel|default:"Não informado" }}</span>
+                    </div>
+
+                    <div class="empresa-info-item">
+                        <strong>E-mail</strong>
+                        <span>{{ empresa.email|default:"Não informado" }}</span>
+                    </div>
+
+                    <div class="empresa-info-item">
+                        <strong>CNPJ</strong>
+                        <span>{{ cnpj_formatado|default:"Não informado" }}</span>
+                    </div>
+
+                    <div class="empresa-info-item">
+                        <strong>Endereço</strong>
+                        <span>{{ empresa.endereco|default:"Não informado" }}</span>
+                    </div>
+
+                    <div class="empresa-info-item">
+                        <strong>Telefone</strong>
+                        <span>{{ telefone_formatado|default:"Não informado" }}</span>
+                    </div>
+
+                    <div class="empresa-info-item">
+                        <strong>Detalhes</strong>
+                        <span>{{ empresa.detalhes|default:"Não informado" }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HISTÓRICO -->
+            <div class="section-heading">
+                <h3>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Histórico de alterações
+                </h3>
+
+                <span class="historico-total">
+                    Total: {{ historicos|length }} registro(s)
+                </span>
+            </div>
+        </div>
+    </main>
+
+
+
+
+
+
+</body>
+
+</html>

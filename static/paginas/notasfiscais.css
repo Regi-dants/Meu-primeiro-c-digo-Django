@@ -1,0 +1,71 @@
+/* Estilos específicos da página notas-fiscais. */
+
+/* =====================================
+   CADASTRO DE NOTAS FISCAIS
+===================================== */
+
+.notafiscal-form-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.notafiscal-form-secao {
+    padding: 24px;
+    background: var(--card, #fff);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.notafiscal-form-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.notafiscal-form-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.notafiscal-form-campo label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.notafiscal-form-campo input,
+.notafiscal-form-campo select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.notafiscal-form-campo ul.errorlist {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--danger);
+    font-size: 13px;
+}
+
+.notafiscal-form-campo:last-child {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+    .notafiscal-form-secao {
+        padding: 16px;
+    }
+
+    .notafiscal-form-campos {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .notafiscal-form-campo:last-child {
+        grid-column: auto;
+    }
+}

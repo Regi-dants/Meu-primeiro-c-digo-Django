@@ -1,0 +1,693 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ pesquisa.codigo }} - IERN Finance</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/pesquisas.css' %}">
+
+
+</head>
+
+<body data-protegida="true">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+
+        <nav class="menu">
+
+            <a class="menu-item" href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a class="menu-item" href="{% url 'recursos' %}">
+                <i class="fa-solid fa-sack-dollar"></i>
+                Recursos
+            </a>
+
+            <a class="menu-item active" href="{% url 'pesquisas' %}">
+                <i class="fa-solid fa-magnifying-glass-dollar"></i>
+                Pesquisas
+            </a>
+
+            <a class="menu-item" href="{% url 'compras' %}">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Compras
+            </a>
+
+            <a class="menu-item" href="{% url 'produtos' %}">
+                <i class="fa-solid fa-box"></i>
+                Produtos
+            </a>
+
+            <a class="menu-item" href="{% url 'relatorios' %}">
+                <i class="fa-solid fa-chart-column"></i>
+                Relatórios
+            </a>
+
+            <a class="menu-item" href="{% url 'notasfiscais' %}">
+                <i class="fa-solid fa-file-invoice"></i>
+                Notas Fiscais
+            </a>
+
+       {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+
+            <a class="menu-item" href="{% url 'configuracoes' %}">
+                <i class="fa-solid fa-gear"></i>
+                Configurações
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+
+    <!-- CONTEÚDO -->
+    <main class="main">
+
+        <div class="proto-page pesquisa-container">
+
+            <!-- MENSAGENS -->
+            {% if messages %}
+
+            <div class="messages-container">
+
+                {% for message in messages %}
+
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- CABEÇALHO -->
+            <div class="pesquisa-cabecalho">
+
+                <div>
+
+                    <h1>{{ pesquisa.codigo }}</h1>
+
+                    <p>
+                        Detalhes e acompanhamento da pesquisa de preços.
+                    </p>
+
+                </div>
+
+                <div class="pesquisa-acoes">
+
+                    <a href="{% url 'pesquisas' %}" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Voltar
+                    </a>
+
+                    {% if pesquisa.situacao == 'A' %}
+
+                    <a href="{% url 'pesquisas_proposta_add' pesquisa.pk %}" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar empresa
+                    </a>
+
+                    <a href="{% url 'pesquisas_concluir' pesquisa.pk %}" class="btn btn-success">
+                        <i class="fa-solid fa-check"></i>
+                        Concluir
+                    </a>
+
+
+                    <form method="POST" action="{% url 'pesquisas_excluir' pesquisa.pk %}"
+                        onsubmit="return confirm('Tem certeza de que deseja excluir esta pesquisa? Esta ação não poderá ser desfeita.');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fa-solid fa-trash"></i>
+                            Excluir
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES GERAIS -->
+            <section class="pesquisa-card">
+
+                <h3>
+                    <i class="fa-solid fa-circle-info"></i>
+                    Informações da pesquisa
+                </h3>
+
+                <div class="informacoes-grid">
+
+                    <div class="informacao-item">
+
+                        <small>Código</small>
+
+                        <strong>{{ pesquisa.codigo }}</strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Produto pesquisado</small>
+
+                        <strong>{{ pesquisa.produto.nome }}</strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Situação</small>
+
+                        <strong>
+
+                            {% if pesquisa.situacao == 'A' %}
+
+                            <span class="pesquisa-status status-andamento">
+                                {{ pesquisa.get_situacao_display }}
+                            </span>
+
+                            {% elif pesquisa.situacao == 'C' %}
+
+                            <span class="pesquisa-status status-concluida">
+                                {{ pesquisa.get_situacao_display }}
+                            </span>
+
+                            {% elif pesquisa.situacao == 'X' %}
+
+                            <span class="pesquisa-status status-cancelada">
+                                {{ pesquisa.get_situacao_display }}
+                            </span>
+
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Data de criação</small>
+
+                        <strong>
+                            {{ pesquisa.data_criacao|date:"d/m/Y H:i" }}
+                        </strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Criada por</small>
+
+                        <strong>
+                            {{ pesquisa.criado_por|default:"Não informado" }}
+                        </strong>
+
+                    </div>
+
+                    {% if pesquisa.situacao == 'C' %}
+
+                    <div class="informacao-item">
+
+                        <small>Data de conclusão</small>
+
+                        <strong>
+                            {{ pesquisa.data_conclusao|date:"d/m/Y H:i" }}
+                        </strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Concluída por</small>
+
+                        <strong>
+                            {{ pesquisa.concluido_por|default:"Não informado" }}
+                        </strong>
+
+                    </div>
+
+                    {% elif pesquisa.situacao == 'X' %}
+
+                    <div class="informacao-item">
+
+                        <small>Data de cancelamento</small>
+
+                        <strong>
+                            {{ pesquisa.data_cancelamento|date:"d/m/Y H:i" }}
+                        </strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Cancelada por</small>
+
+                        <strong>
+                            {{ pesquisa.cancelado_por|default:"Não informado" }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% if pesquisa.observacoes %}
+
+                <div class="pesquisa-descricao">
+
+                    <strong>Observações:</strong>
+
+                    <p>{{ pesquisa.observacoes|linebreaksbr }}</p>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- PROPOSTAS -->
+            <section class="pesquisa-card">
+
+                <div class="pesquisa-cabecalho">
+
+                    <div>
+
+                        <h3>
+                            <i class="fa-solid fa-list"></i>
+                            Propostas das empresas
+                        </h3>
+
+                        <p>
+                            {{ propostas|length }} empresa(s) participante(s)
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table class="proto-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Empresa</th>
+                                <th>CNPJ</th>
+                                <th>Preço</th>
+                                <th>Classificação</th>
+
+                                {% if pesquisa.situacao == 'A' %}
+                                <th>Ações</th>
+                                {% endif %}
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for proposta in propostas %}
+
+                            <tr class="{% if pesquisa.vencedor_id == proposta.id %}proposta-vencedora{% endif %}">
+
+                                <td>
+                                    <div class="empresa-proposta">
+                                        <strong>
+                                            {{ proposta.empresa.nome }}
+                                        </strong>
+
+                                        {% if pesquisa.vencedor_id == proposta.id %}
+                                        <span class="badge badge-success">
+                                            <i class="fa-solid fa-trophy"></i>
+                                            Vencedora
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {{ proposta.empresa.cnpj }}
+                                </td>
+
+                                <td>
+
+                                    {% if proposta.preco == menor_preco %}
+
+                                    <strong class="menor-preco">
+                                        R$ {{ proposta.preco|floatformat:2 }}
+                                    </strong>
+
+                                    {% else %}
+
+                                    R$ {{ proposta.preco|floatformat:2 }}
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if proposta.preco == menor_preco %}
+
+                                    <span class="badge badge-success">
+                                        <i class="fa-solid fa-medal"></i>
+                                        Menor preço
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="texto-secundario">
+                                        Outra proposta
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                {% if pesquisa.situacao == 'A' %}
+
+                                <td>
+
+                                    <div class="acoes-proposta">
+
+                                        <a href="{% url 'pesquisas_proposta_editar' pesquisa.pk proposta.pk %}"
+                                            class="btn btn-secondary" title="Alterar preço">
+
+                                            <i class="fa-solid fa-pen"></i>
+
+                                        </a>
+
+                                        {% if propostas|length > 3 %}
+
+                                        <form method="POST"
+                                            action="{% url 'pesquisas_proposta_remover' pesquisa.pk proposta.pk %}"
+                                            onsubmit="return confirm('Deseja remover esta empresa da pesquisa?');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="btn btn-danger" title="Remover empresa">
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </td>
+
+                                {% endif %}
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="{% if pesquisa.situacao == 'A' %}5{% else %}4{% endif %}"
+                                    class="secao-vazia">
+                                    Nenhuma proposta cadastrada.
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% if menor_preco %}
+
+                <div class="pesquisa-descricao">
+
+                    <strong>
+                        <i class="fa-solid fa-chart-line"></i>
+                        Menor preço identificado:
+                    </strong>
+
+                    <span class="menor-preco">
+                        R$ {{ menor_preco|floatformat:2 }}
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- VENCEDOR -->
+            {% if pesquisa.situacao == 'C' and pesquisa.vencedor %}
+
+            <section class="pesquisa-card vencedor-card">
+
+                <h3>
+                    <i class="fa-solid fa-trophy"></i>
+                    Empresa vencedora
+                </h3>
+
+                <div class="informacoes-grid">
+
+                    <div class="informacao-item">
+
+                        <small>Empresa</small>
+
+                        <strong>
+                            {{ pesquisa.vencedor.empresa.nome }}
+                        </strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>CNPJ</small>
+
+                        <strong>
+                            {{ pesquisa.vencedor.empresa.cnpj }}
+                        </strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Preço escolhido</small>
+
+                        <strong class="menor-preco">
+                            R$ {{ pesquisa.vencedor.preco|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                {% if pesquisa.justificativa_vencedor %}
+
+                <div class="justificativa-box">
+
+                    <strong>Justificativa da escolha:</strong>
+
+                    <p>
+                        {{ pesquisa.justificativa_vencedor|linebreaksbr }}
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+            {% endif %}
+
+
+            <!-- CANCELAMENTO -->
+            {% if pesquisa.situacao == 'X' %}
+
+            <section class="pesquisa-card cancelamento-card">
+
+                <h3>
+                    <i class="fa-solid fa-ban"></i>
+                    Pesquisa cancelada
+                </h3>
+
+                <div class="justificativa-box">
+
+                    <strong>Motivo do cancelamento:</strong>
+
+                    <p>
+                        {{ pesquisa.justificativa_cancelamento|linebreaksbr }}
+                    </p>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+            <!-- HISTÓRICO -->
+            <section class="pesquisa-card">
+
+                <h3>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Histórico da pesquisa
+                </h3>
+
+                <div class="historico-lista">
+
+                    {% for historico in historicos %}
+
+                    <div class="historico-item">
+
+                        <div class="historico-topo">
+
+                            <strong>
+                                {{ historico.get_acao_display }}
+                            </strong>
+
+                            <span class="texto-secundario">
+                                {{ historico.data_registro|date:"d/m/Y H:i" }}
+                            </span>
+
+                        </div>
+
+                        {% if historico.empresa_nome %}
+
+                        <p>
+                            <strong>Empresa:</strong>
+                            {{ historico.empresa_nome }}
+                        </p>
+
+                        {% endif %}
+
+                        {% if historico.preco_anterior is not None %}
+
+                        <p>
+                            <strong>Preço anterior:</strong>
+                            R$ {{ historico.preco_anterior|floatformat:2 }}
+                        </p>
+
+                        {% endif %}
+
+                        {% if historico.preco_novo is not None %}
+
+                        <p>
+                            <strong>Preço novo:</strong>
+                            R$ {{ historico.preco_novo|floatformat:2 }}
+                        </p>
+
+                        {% endif %}
+
+                        {% if historico.justificativa %}
+
+                        <p>
+                            <strong>Justificativa:</strong>
+                            {{ historico.justificativa|linebreaksbr }}
+                        </p>
+
+                        {% endif %}
+
+                        {% if historico.detalhes %}
+
+                        <p>
+                            {{ historico.detalhes|linebreaksbr }}
+                        </p>
+
+                        {% endif %}
+
+                        <p class="texto-secundario">
+                            Responsável:
+                            {{ historico.usuario|default:"Não informado" }}
+                        </p>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="secao-vazia">
+                        Nenhum registro no histórico.
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

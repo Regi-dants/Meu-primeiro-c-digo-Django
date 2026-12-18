@@ -1,0 +1,406 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adicionar Empresa - IERN Finance</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+
+    <style>
+        .proposta-container {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .proposta-cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .proposta-card {
+            padding: 22px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .proposta-card h3 {
+            margin-bottom: 18px;
+        }
+
+        .informacoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .informacao-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .informacao-item small {
+            color: #777;
+        }
+
+        .campo-formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .campo-formulario label {
+            font-weight: 600;
+        }
+
+        .campo-formulario select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .campo-formulario select:focus {
+            outline: none;
+            border-color: #3976e8;
+        }
+
+        .aviso-preco {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 7px;
+            background: #eaf3ff;
+            color: #24518b;
+        }
+
+        .aviso-preco i {
+            margin-top: 3px;
+        }
+
+        .alerta-formulario {
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .acoes-formulario {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .texto-secundario {
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .proposta-card {
+                padding: 15px;
+            }
+
+            .acoes-formulario {
+                flex-direction: column;
+            }
+
+            .acoes-formulario a,
+            .acoes-formulario button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body data-protegida="true">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+
+        <nav class="menu">
+
+            <a class="menu-item" href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a class="menu-item" href="{% url 'recursos' %}">
+                <i class="fa-solid fa-sack-dollar"></i>
+                Recursos
+            </a>
+
+            <a class="menu-item active" href="{% url 'pesquisas' %}">
+                <i class="fa-solid fa-magnifying-glass-dollar"></i>
+                Pesquisas
+            </a>
+
+            <a class="menu-item" href="{% url 'compras' %}">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Compras
+            </a>
+
+            <a class="menu-item" href="{% url 'produtos' %}">
+                <i class="fa-solid fa-box"></i>
+                Produtos
+            </a>
+
+            <a class="menu-item" href="{% url 'relatorios' %}">
+                <i class="fa-solid fa-chart-column"></i>
+                Relatórios
+            </a>
+
+            <a class="menu-item" href="{% url 'notasfiscais' %}">
+                <i class="fa-solid fa-file-invoice"></i>
+                Notas Fiscais
+            </a>
+
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+
+            <a class="menu-item" href="{% url 'configuracoes' %}">
+                <i class="fa-solid fa-gear"></i>
+                Configurações
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <!-- TOPBAR -->
+<header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="main">
+
+        <div class="proto-page proposta-container">
+
+            <!-- CABEÇALHO -->
+            <div class="proposta-cabecalho">
+
+                <div>
+
+                    <h1>Adicionar empresa</h1>
+
+                    <p>
+                        Inclua uma nova participante na pesquisa de preços.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'pesquisas_visu' pesquisa.pk %}"
+                    class="btn btn-secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar à pesquisa
+
+                </a>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES DA PESQUISA -->
+            <section class="proposta-card">
+
+                <h3>
+                    <i class="fa-solid fa-circle-info"></i>
+                    Pesquisa selecionada
+                </h3>
+
+                <div class="informacoes-grid">
+
+                    <div class="informacao-item">
+
+                        <small>Código</small>
+
+                        <strong>{{ pesquisa.codigo }}</strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Produto</small>
+
+                        <strong>{{ pesquisa.produto.nome }}</strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Participantes atuais</small>
+
+                        <strong>{{ pesquisa.propostas.count }} empresa(s)</strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Situação</small>
+
+                        <strong>{{ pesquisa.get_situacao_display }}</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORMULÁRIO -->
+            <section class="proposta-card">
+
+                <h3>
+                    <i class="fa-solid fa-building-circle-plus"></i>
+                    Selecionar empresa
+                </h3>
+
+                <p class="texto-secundario">
+                    Selecione uma empresa adimplente que possua uma oferta
+                    cadastrada para o produto desta pesquisa.
+                </p>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+
+                    <div class="alerta-formulario">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                    {% endif %}
+
+                    <div class="campo-formulario">
+
+                        {{ form.empresa.label_tag }}
+
+                        {{ form.empresa }}
+
+                        {% if form.empresa.errors %}
+
+                        <div class="alerta-formulario">
+                            {{ form.empresa.errors }}
+                        </div>
+
+                        {% endif %}
+
+                        {% if form.empresa.help_text %}
+
+                        <small class="texto-secundario">
+                            {{ form.empresa.help_text }}
+                        </small>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- AVISO SOBRE O PREÇO -->
+                    <div class="aviso-preco">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        <div>
+
+                            <strong>Registro histórico do preço</strong>
+
+                            <p>
+                                Ao adicionar a empresa, o sistema registrará
+                                uma cópia do preço atual da oferta para este
+                                produto. Alterações futuras na oferta não
+                                modificarão o preço registrado nesta pesquisa.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AÇÕES -->
+                    <div class="acoes-formulario">
+
+                        <a href="{% url 'pesquisas_visu' pesquisa.pk %}"
+                            class="btn btn-secondary">
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit" class="proto-blue-btn">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Adicionar empresa
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

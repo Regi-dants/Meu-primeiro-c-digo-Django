@@ -1,0 +1,39 @@
+/* NAV-BAR */
+.topbar {
+            position: fixed;
+            left: 250px;
+            right: 0;
+            top: 0;
+            height: 75px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 15
+        }
+
+.top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+.badge-admin {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #e8efff;
+            color: #24458f;
+            font-weight: 800
+        }
+
+.avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #5d85ee;
+            color: #fff;
+            display: grid;
+            place-items: center
+        }

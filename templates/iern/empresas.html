@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisas - Sistema Financeiro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/acoes.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/dashboard.css' %}">
+</head>
+
+<body data-protegida="true">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+        <nav class="menu">
+            <a class="menu-item" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item active" href="{% url 'pesquisas' %}"><i
+                    class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas
+                Fiscais</a>
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+            {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+    </aside>
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+    <main class="main">
+        <section class="page active" id="pesquisas">
+            <div class="proto-page">
+                <div class="proto-title-row">
+                    <div>
+                        <h1>EMPRESAS</h1>
+                        <p>Gerencie as empresas existentes no Sistema</p>
+                    </div>
+                    <a class="proto-blue-btn admin-only" href="{% url 'empresas_add' %}"><i
+                            class="fa-solid fa-building"></i>Cadastrar Empresa</a>
+                </div>
+                <div class="proto-filters">
+                    <div class="proto-search proto-filter"><label>Pesquisar Empresa</label><i
+                            class="fa-solid fa-magnifying-glass"></i><input id="searchFornecedor"
+                            placeholder="Pesquisar..."></div>
+
+                </div>
+                <div class="table-wrap">
+                    <table class="proto-table">
+                        <thead>
+                            <tr>
+                                <th>Empresa</th>
+                                <th>Responsável</th>
+                                <th>CNPJ</th>
+                                <th>Telefone</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for empresa in empresas %}
+                            <tr>
+                                <td>{{ empresa.nome }}</td>
+                                <td>{{ empresa.responsavel }}</td>
+                                <td>{{ empresa.cnpj_formatado }}</td>
+                                <td>{{ empresa.telefone_formatado|default:"—" }}</td>
+                                <td>{{ empresa.get_situacao_display }}</td>
+                                <td class="acoes">
+                                    <a href="{% url 'empresas_visu' pk=empresa.pk %}"><i class="bi bi-eye"
+                                            id="visu"></i></a>
+                                    <a href="{% url 'empresas_edit' pk=empresa.pk %}"><i class="bi bi-pencil-square"
+                                            id="edit"></i></a>
+                                    <a href="#"><i class="bi bi-trash" id="remove"></i></a>
+                                </td>
+
+
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">Nenhuma Empresa cadastrada.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% if empresas.paginator.num_pages > 1 %}
+                    <nav class="paginacao">
+                        {% if empresas.has_previous %}
+                        <a href="?pagina={{ empresas.previous_page_number }}" class="paginacao-seta">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </a>
+                        {% endif %}
+
+                        {% for numero in empresas.paginator.page_range %}
+                        <a href="?pagina={{ numero }}" class="{% if empresas.number == numero %}ativo{% endif %}">
+                            {{ numero }}
+                        </a>
+                        {% endfor %}
+
+                        {% if empresas.has_next %}
+                        <a href="?pagina={{ empresas.next_page_number }}" class="paginacao-seta">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                        {% endif %}
+                    </nav>
+                    {% endif %}
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <div class="modal" id="modal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="modalTitle">Cadastro</h2><button class="close" type="button" onclick="fecharModal()">×</button>
+            </div>
+            <form id="crudForm">
+                <div class="form-grid" id="formFields"></div>
+                <div class="modal-actions"><button type="button" class="btn btn-secondary"
+                        onclick="fecharModal()">Cancelar</button><button type="submit"
+                        class="btn btn-primary">Salvar</button></div>
+            </form>
+        </div>
+
+    </div>
+
+
+
+    <script src="{% static '' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,232 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Financeiro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/dashboard.css' %}">
+</head>
+
+<body data-protegida="true">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+        <nav class="menu">
+            <a class="menu-item active" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item" href="{% url 'pesquisas' %}"><i class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas
+                Fiscais</a>
+                {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+    </aside>
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+    <main class="main">
+        <section class="page active" id="dashboard">
+            <div class="page-head">
+                <h1>Dashboard</h1><button class="btn btn-secondary" onclick="exportarBackup()">Exportar backup</button>
+            </div>
+            <div class="cards">
+                <div class="card"><i class="fa-solid fa-building-columns" style="color:#16a34a"></i>
+                    <div><small>Saldo Capital</small><strong id="dashCapital">
+                            R$ {{ saldo_capital|floatformat:2 }}
+                        </strong></div>
+                </div>
+                <div class="card"><i class="fa-solid fa-file-invoice-dollar" style="color:#2563eb"></i>
+                    <div><small>Saldo Custeio</small><strong id="dashCusteio">
+                            R$ {{ saldo_custeio|floatformat:2 }}
+                        </strong></div>
+                </div>
+                <div class="card"><i class="fa-solid fa-cart-shopping" style="color:#7c3aed"></i>
+                    <div><small>Compras do Mês</small><strong id="dashCompras">{{ compras_mes }}</strong></div>
+                </div>
+                <div class="card"><i class="fa-solid fa-circle-dollar-to-slot" style="color:#d69e00"></i>
+                    <div><small>Gastos do Mês</small><strong id="dashGastos">R$ {{ gastos_mes|floatformat:2 }}</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="box">
+                    <h2>Gastos por categoria</h2>
+                    <div class="pie-wrap">
+                        <div style="width: 100%; max-width: 300px; margin: auto;">
+                            <canvas id="graficoCategorias"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="box">
+                    <h2>Últimas Compras</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Item</th>
+                                    <th>Empresa</th>
+                                    <th>Valor</th>
+                                    <th>Recurso</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashUltimasCompras">
+                                {% for item in ultimas_compras %}
+                                <tr>
+                                    <td>{{ item.compra.data_compra|date:"d/m/Y" }}</td>
+                                    <td>{{ item.produto.nome }}</td>
+                                    <td>{{ item.compra.empresa.nome }}</td>
+                                    <td>R$ {{ item.subtotal|floatformat:2 }}</td>
+                                    <td>{{ item.compra.fonte.nome }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">
+                                        Nenhuma compra cadastrada.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="box">
+    <h2>Recursos cadastrados</h2>
+
+    <div class="stat-list" id="dashRecursos">
+
+        {% for recurso in recursos_dashboard %}
+
+        <div class="stat-item">
+            <strong>{{ recurso.nome }}</strong>
+
+            <div>
+                <span>Capital:</span>
+                R$ {{ recurso.saldo_capital|floatformat:2 }}
+            </div>
+
+            <div>
+                <span>Custeio:</span>
+                R$ {{ recurso.saldo_custeio|floatformat:2 }}
+            </div>
+        </div>
+
+        {% empty %}
+
+        <p>Nenhuma fonte de recurso cadastrada.</p>
+
+        {% endfor %}
+
+    </div>
+</div>
+        </section>
+    </main>
+    {{ grafico_labels|json_script:"grafico-labels" }}
+    {{ grafico_valores|json_script:"grafico-valores" }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const labels = JSON.parse(
+            document.getElementById('grafico-labels').textContent
+        );
+
+        const valores = JSON.parse(
+            document.getElementById('grafico-valores').textContent
+        );
+
+        const contexto = document
+            .getElementById('graficoCategorias')
+            .getContext('2d');
+
+        new Chart(contexto, {
+            type: 'doughnut',
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    data: valores,
+                    backgroundColor: [
+                        '#477cf0',
+                        '#ffd857',
+                        '#7dd94f',
+                        '#f04b59'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function (contexto) {
+                                const valor = contexto.raw;
+
+                                return contexto.label + ': ' +
+                                    valor.toLocaleString('pt-BR', {
+                                        style: 'currency',
+                                        currency: 'BRL'
+                                    });
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

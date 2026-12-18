@@ -1,0 +1,334 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compra #{{ compra.pk }} - IERN Finance</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+
+    <link rel="stylesheet" href="{% static 'paginas/compras.css' %}">
+</head>
+
+<body data-protegida="true">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+
+        <nav class="menu">
+            <a class="menu-item" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item" href="{% url 'pesquisas' %}"><i class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item active" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas Fiscais</a>
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+    </aside>
+
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="page active">
+
+            <div class="compra-container">
+
+                <!-- CABEÇALHO -->
+                <div class="compra-cabecalho">
+                    <div>
+                        <h1>Compra #{{ compra.pk }}</h1>
+                        <p>Detalhamento e histórico da compra</p>
+                    </div>
+
+                    <div class="compra-acoes">
+                        <a href="{% url 'compras' %}" class="btn btn-secondary">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Voltar
+                        </a>
+
+                        <a href="{% url 'compras_editar' pk=compra.pk %}" class="btn btn-primary">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Editar compra
+                        </a>
+                    </div>
+                </div>
+
+                <!-- INFORMAÇÕES GERAIS -->
+                <div class="compra-card">
+
+                    <div class="compra-section-title">
+                        <h3><i class="fa-solid fa-circle-info"></i> Informações da compra</h3>
+                    </div>
+
+                    <div class="compra-info-grid">
+
+                        <div class="compra-info-item">
+                            <strong>Empresa fornecedora</strong>
+                            <span>{{ compra.empresa.nome }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>CNPJ</strong>
+                            <span>{{ cnpj_formatado|default:"Não informado" }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>Responsável</strong>
+                            <span>{{ compra.empresa.responsavel|default:"Não informado" }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>Telefone</strong>
+                            <span>{{ telefone_formatado|default:"Não informado" }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>E-mail</strong>
+                            <span>{{ compra.empresa.email|default:"Não informado" }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>Fonte do recurso</strong>
+                            <span>{{ compra.fonte.nome }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>Categoria</strong>
+                            <span>{{ compra.get_categoria_display }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>Data da compra</strong>
+                            <span>{{ compra.data_compra|date:"d/m/Y" }}</span>
+                        </div>
+
+                    </div>
+
+                    {% if compra.empresa.endereco %}
+                    <div class="compra-descricao">
+                        <strong>Endereço da empresa</strong>
+                        <p>{{ compra.empresa.endereco }}</p>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- PRODUTOS -->
+                <div class="compra-card">
+
+                    <div class="compra-section-title">
+                        <h3><i class="fa-solid fa-boxes-stacked"></i> Produtos da compra</h3>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="compra-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Categoria</th>
+                                    <th>Quantidade</th>
+                                    <th>Unidade</th>
+                                    <th>Preço unitário</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for item in itens %}
+                                <tr>
+                                    <td>{{ item.produto.nome }}</td>
+                                    <td>{{ item.produto.get_categoria_display }}</td>
+                                    <td>{{ item.quantidade|floatformat:"-3" }}</td>
+                                    <td>{{ item.produto.get_unidade_de_medida_display }}</td>
+                                    <td>R$ {{ item.preco_unitario|floatformat:2 }}</td>
+                                    <td>R$ {{ item.subtotal|floatformat:2 }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="compra-vazio">
+                                        Nenhum produto registrado nesta compra.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="compra-total">
+                        <span>Valor total da compra</span>
+                        <strong>R$ {{ compra.valor_total|floatformat:2 }}</strong>
+                    </div>
+
+                </div>
+
+                <!-- DESPESA VINCULADA -->
+                <div class="compra-card">
+
+                    <div class="compra-section-title">
+                        <h3><i class="fa-solid fa-money-bill-transfer"></i> Despesa vinculada</h3>
+                    </div>
+
+                    {% if compra.despesa %}
+
+                    <div class="compra-info-grid">
+
+                        <div class="compra-info-item">
+                            <strong>Valor da despesa</strong>
+                            <span>R$ {{ compra.despesa.valor|floatformat:2 }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>Fonte do recurso</strong>
+                            <span>{{ compra.despesa.fonte.nome }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>Categoria</strong>
+                            <span>{{ compra.despesa.get_categoria_display }}</span>
+                        </div>
+
+                        <div class="compra-info-item">
+                            <strong>Data da despesa</strong>
+                            <span>{{ compra.despesa.data_despesa|date:"d/m/Y" }}</span>
+                        </div>
+
+                    </div>
+
+                    {% if compra.despesa.descricao %}
+                    <div class="compra-descricao">
+                        <strong>Descrição</strong>
+                        <p>{{ compra.despesa.descricao }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% else %}
+
+                    <div class="compra-aviso">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        Esta compra não possui uma despesa vinculada.
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- HISTÓRICO -->
+                <div class="compra-card">
+
+                    <div class="compra-section-title">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Histórico de alterações</h3>
+                        <span class="compra-contador">{{ historicos|length }} registro(s)</span>
+                    </div>
+
+                    <div class="compra-historico-lista">
+
+                        {% for historico in historicos %}
+
+                        <div class="compra-historico-item">
+
+                            <div class="compra-historico-topo">
+                                <strong>{{ historico.campo_alterado }}</strong>
+
+                                <span>
+                                    {{ historico.data_alteracao|date:"d/m/Y H:i" }}
+                                </span>
+                            </div>
+
+                            <div class="compra-historico-valores">
+                                <div>
+                                    <small>Valor anterior</small>
+                                    <p>{{ historico.valor_anterior|default:"—" }}</p>
+                                </div>
+
+                                <div>
+                                    <small>Novo valor</small>
+                                    <p>{{ historico.novo_valor|default:"—" }}</p>
+                                </div>
+                            </div>
+
+                            {% if historico.justificativa %}
+                            <div class="compra-historico-justificativa">
+                                <strong>Justificativa</strong>
+                                <p>{{ historico.justificativa }}</p>
+                            </div>
+                            {% endif %}
+
+                            <div class="compra-historico-usuario">
+                                <i class="fa-solid fa-user"></i>
+                                {% if historico.usuario %}
+                                    {{ historico.usuario.get_full_name|default:historico.usuario.username }}
+                                {% else %}
+                                    Usuário não identificado
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                        {% empty %}
+
+                        <div class="compra-vazio">
+                            <i class="fa-solid fa-clock"></i>
+                            Esta compra ainda não possui alterações registradas.
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>

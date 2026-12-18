@@ -1,0 +1,144 @@
+/* RESPONSIVIDADE */
+@media(max-width:1050px) {
+
+            .cards,
+            .stat-list {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+@media(max-width:760px) {
+            .sidebar {
+                left: -250px;
+                transition: .25s
+            }
+
+            .sidebar.open {
+                left: 0
+            }
+
+            .topbar {
+                left: 0
+            }
+
+            .main {
+                margin-left: 0
+            }
+
+            .cards,
+            .stat-list,
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .page-head {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+
+@media(max-width:900px) {
+            .login-body {
+                grid-template-columns: 1fr;
+                padding: 35px 24px;
+                gap: 35px
+            }
+
+            .iern-full-logo {
+                transform: scale(.8)
+            }
+
+            .login-card {
+                padding: 22px 35px 35px
+            }
+
+            .login-btn-wrap {
+                margin-top: 45px
+            }
+        }
+
+@media(max-width:560px) {
+            .iern-full-logo {
+                transform: scale(.58);
+                width: 160%;
+                margin-left: -30%
+            }
+
+            .login-card {
+                border-radius: 25px;
+                padding: 20px 22px 30px
+            }
+
+            .login-card h1 {
+                font-size: 22px
+            }
+
+            .login-subtitle {
+                font-size: 15px
+            }
+        }
+
+@media(max-width:800px) {
+            .user-list-head {
+                margin-bottom: 35px;
+                flex-direction: column
+            }
+
+            .proto-new-user {
+                min-width: auto;
+                font-size: 20px;
+                padding: 13px 17px
+            }
+
+            .proto-user-form-card {
+                padding: 30px 24px;
+                min-height: auto
+            }
+
+            .proto-register-wrap {
+                margin-top: 50px
+            }
+
+            .proto-profile-card {
+                grid-template-columns: 1fr;
+                text-align: center
+            }
+
+            .proto-avatar-large {
+                margin: auto
+            }
+
+            .proto-photo-actions {
+                margin: auto
+            }
+
+            .proto-profile-fields {
+                width: 100%
+            }
+        }
+
+@media(max-width:900px) {
+
+            .proto-two-col,
+            .proto-report-grid,
+            .proto-resource-card {
+                grid-template-columns: 1fr
+            }
+
+            .proto-report-filter-grid,
+            .proto-sheet-grid {
+                grid-template-columns: 1fr
+            }
+
+            .proto-sheet-field.full {
+                grid-column: auto
+            }
+
+            .proto-resource-actions {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }

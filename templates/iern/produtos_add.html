@@ -1,0 +1,349 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Produto - Sistema Financeiro</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/produtos.css' %}">
+</head>
+
+<body data-protegida="true">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+
+        <nav class="menu">
+            <a class="menu-item" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item" href="{% url 'pesquisas' %}"><i
+                    class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item active" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas
+                Fiscais</a>
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+            {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+
+    </aside>
+
+   <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+
+    <main class="main">
+
+        <div class="produto-form-container">
+            <div class="produto-form-cabecalho">
+                <h2>Cadastrar Produto</h2>
+                <p>Preencha as informações do produto e cadastre suas empresas fornecedoras.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="form-erros">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <!-- INFORMAÇÕES DO PRODUTO -->
+
+                <section class="produto-form-secao">
+
+                    <h3 class="produto-form-titulo">
+                        <i class="fa-solid fa-box"></i>
+                        Informações do produto
+                    </h3>
+
+                    <div class="produto-campos-grid">
+
+                        <div class="produto-campo">
+                            {{ form.nome.label_tag }}
+                            {{ form.nome }}
+                            {{ form.nome.errors }}
+                        </div>
+
+                        <div class="produto-campo">
+                            {{ form.categoria.label_tag }}
+                            {{ form.categoria }}
+                            {{ form.categoria.errors }}
+                        </div>
+
+                        <div class="produto-campo">
+                            {{ form.unidade_de_medida.label_tag }}
+                            {{ form.unidade_de_medida }}
+                            {{ form.unidade_de_medida.errors }}
+                        </div>
+
+                        <div class="produto-campo">
+                            {{ form.quantidade.label_tag }}
+                            {{ form.quantidade }}
+                            {{ form.quantidade.errors }}
+                        </div>
+
+                        <div class="produto-campo produto-campo-largo">
+                            {{ form.descricao.label_tag }}
+                            {{ form.descricao }}
+                            {{ form.descricao.errors }}
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- EMPRESAS FORNECEDORAS -->
+
+                <section class="produto-form-secao">
+
+                    <h3 class="produto-form-titulo">
+                        <i class="fa-solid fa-truck-field"></i>
+                        Empresas fornecedoras
+                    </h3>
+
+                    <p>
+                        Selecione as empresas que fornecem este produto
+                        e informe o preço de cada uma.
+                    </p>
+
+                    {{ ofertas_formset.management_form }}
+                    {{ ofertas_formset.non_form_errors }}
+
+                    <div id="ofertas-container" class="produto-ofertas-container">
+
+                        {% for oferta in ofertas_formset %}
+
+                        <div class="produto-oferta-card">
+
+                            <div class="produto-oferta-cabecalho">
+                                <h4>Oferta {{ forloop.counter }}</h4>
+                            </div>
+
+                            {{ oferta.id }}
+
+                            {% if oferta.non_field_errors %}
+                            {{ oferta.non_field_errors }}
+                            {% endif %}
+
+                            <div class="produto-oferta-campos">
+
+                                <div class="produto-campo">
+                                    {{ oferta.empresa.label_tag }}
+                                    {{ oferta.empresa }}
+                                    {{ oferta.empresa.errors }}
+                                </div>
+
+                                <div class="produto-campo">
+                                    {{ oferta.preco.label_tag }}
+                                    {{ oferta.preco }}
+                                    {{ oferta.preco.errors }}
+                                </div>
+
+                            </div>
+
+                            <div style="display:none;">
+                                {{ oferta.DELETE }}
+                            </div>
+
+                            <div class="produto-oferta-acoes">
+                                <button type="button" class="remover-oferta produto-remover-oferta">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Remover empresa
+                                </button>
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- MODELO VAZIO PARA NOVAS OFERTAS -->
+
+                    <template id="oferta-template">
+
+                        <div class="produto-oferta-card">
+
+                            <div class="produto-oferta-cabecalho">
+                                <h4>Nova oferta</h4>
+                            </div>
+
+                            {{ ofertas_formset.empty_form.id }}
+
+                            <div class="produto-oferta-campos">
+
+                                <div class="produto-campo">
+                                    {{ ofertas_formset.empty_form.empresa.label_tag }}
+                                    {{ ofertas_formset.empty_form.empresa }}
+                                </div>
+
+                                <div class="produto-campo">
+                                    {{ ofertas_formset.empty_form.preco.label_tag }}
+                                    {{ ofertas_formset.empty_form.preco }}
+                                </div>
+
+                            </div>
+
+                            <div style="display:none;">
+                                {{ ofertas_formset.empty_form.DELETE }}
+                            </div>
+
+                            <div class="produto-oferta-acoes">
+                                <button type="button" class="remover-oferta produto-remover-oferta">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Remover empresa
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </template>
+
+                    <button type="button" id="adicionar-oferta" class="produto-adicionar-oferta">
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar empresa
+                    </button>
+
+                </section>
+
+                <!-- FINALIZAR CADASTRO -->
+
+                <div class="produto-form-acoes">
+
+                    <a href="{% url 'produtos' %}" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Finalizar cadastro
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+
+    <script>
+
+        const container = document.getElementById('ofertas-container');
+
+        const botaoAdicionar = document.getElementById('adicionar-oferta');
+
+        const template = document.getElementById('oferta-template');
+
+        const totalForms = document.getElementById(
+            'id_{{ ofertas_formset.prefix }}-TOTAL_FORMS'
+        );
+
+
+        // ADICIONAR OFERTA
+
+        if (container && botaoAdicionar && template && totalForms) {
+
+            botaoAdicionar.addEventListener('click', function () {
+
+                const numero = Number(totalForms.value);
+
+                const novoFormulario = document.createElement('div');
+
+                novoFormulario.innerHTML = template.innerHTML.replaceAll(
+                    '__prefix__',
+                    numero
+                );
+
+                container.appendChild(novoFormulario.firstElementChild);
+
+                totalForms.value = numero + 1;
+
+            });
+
+
+            // REMOVER OFERTA
+
+            container.addEventListener('click', function (event) {
+
+                const botaoRemover = event.target.closest('.remover-oferta');
+
+                if (botaoRemover) {
+
+                    const oferta = botaoRemover.closest('.produto-oferta-card');
+
+                    const campoDelete = oferta.querySelector(
+                        'input[name$="-DELETE"]'
+                    );
+
+                    if (campoDelete) {
+
+                        campoDelete.checked = true;
+
+                        oferta.style.display = 'none';
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```

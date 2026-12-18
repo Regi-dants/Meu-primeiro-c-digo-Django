@@ -1,0 +1,28 @@
+.acoes a{
+    border-radius: 50%;
+    font-size: 20px;
+    padding: 7px;
+    background-color: rgb(243, 241, 241);
+    margin-left: 5px;
+    margin-right: 5px;
+}
+.acoes{
+    display: flex;
+    justify-content: center;
+}
+#visu{
+    color: black;
+}
+
+#edit{
+    color: blue;
+
+}
+
+#remove{
+    color: red;
+
+}
+
+
+

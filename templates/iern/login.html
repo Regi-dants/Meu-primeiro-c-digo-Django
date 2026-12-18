@@ -1,0 +1,154 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema Financeiro</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/login.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+</head>
+
+<body>
+
+    <div class="login-screen" id="loginScreen">
+
+        
+
+        <div class="login-body">
+
+            <div class="iern-full-logo" aria-label="IERN">
+
+                <div class="iern-symbol">
+                    <span class="ray r1"></span>
+                    <span class="ray r2"></span>
+                    <span class="ray r3"></span>
+                    <span class="ray r4"></span>
+                    <span class="ray r5"></span>
+                    <span class="ray r6"></span>
+                </div>
+
+                <div class="iern-logo-word">
+
+                    <div class="iern-word">
+                        <span class="red-dot"></span>iERN
+                    </div>
+
+                    <div class="iern-description">
+                        Instituto Estadual<br>
+                        de Educação Profissional,<br>
+                        Tecnologia<br>
+                        e Inovação do<br>
+                        Rio Grande do Norte
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="login-card">
+
+                <h1>SISTEMA FINANCEIRO</h1>
+
+                <p class="login-subtitle">
+                    Acesse sua conta para continuar
+                </p>
+
+                {% if form.errors %}
+                    <div class="login-error" id="loginError">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form id="loginForm" method="POST" action="{% url 'login' %}">
+
+                    {% csrf_token %}
+
+                    <div class="login-field">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            E-mail
+                        </label>
+
+                        <div class="proto-input-row">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            {{ form.email }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="login-field">
+
+                        <label for="{{ form.senha.id_for_label }}">
+                            Senha
+                        </label>
+
+                        <div class="proto-input-row">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            {{ form.senha }}
+
+                        </div>
+
+                        <label class="show-password">
+
+                            <input type="checkbox" id="togglePassword">
+
+                            Mostrar Senha
+
+                        </label>
+
+                    </div>
+
+                    <div class="login-btn-wrap">
+
+                        <button class="login-btn" type="submit">
+                            Entrar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('id_senha');
+
+        togglePassword.addEventListener('change', function () {
+            passwordInput.type = this.checked ? 'text' : 'password';
+        });
+    </script>
+
+</body>
+</html>

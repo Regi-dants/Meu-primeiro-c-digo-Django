@@ -1,0 +1,369 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pesquisas de Preços - Sistema Financeiro</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/dashboard.css' %}">
+</head>
+
+<body data-protegida="true">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+
+        <nav class="menu">
+
+            <a class="menu-item" href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a class="menu-item" href="{% url 'recursos' %}">
+                <i class="fa-solid fa-sack-dollar"></i>
+                Recursos
+            </a>
+
+            <a class="menu-item active" href="{% url 'pesquisas' %}">
+                <i class="fa-solid fa-magnifying-glass-dollar"></i>
+                Pesquisas
+            </a>
+
+            <a class="menu-item" href="{% url 'compras' %}">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Compras
+            </a>
+
+            <a class="menu-item" href="{% url 'produtos' %}">
+                <i class="fa-solid fa-box"></i>
+                Produtos
+            </a>
+
+            <a class="menu-item" href="{% url 'relatorios' %}">
+                <i class="fa-solid fa-chart-column"></i>
+                Relatórios
+            </a>
+
+            <a class="menu-item" href="{% url 'notasfiscais' %}">
+                <i class="fa-solid fa-file-invoice"></i>
+                Notas Fiscais
+            </a>
+
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+
+            <a class="menu-item" href="{% url 'configuracoes' %}">
+                <i class="fa-solid fa-gear"></i>
+                Configurações
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main">
+
+        <section class="page active" id="pesquisas">
+
+            <div class="proto-page">
+
+                <!-- TÍTULO -->
+                <div class="proto-title-row">
+
+                    <div>
+                        <h1>PESQUISAS DE PREÇOS</h1>
+
+                        <p>
+                            Gerencie as pesquisas de preços, acompanhe propostas
+                            e identifique os fornecedores vencedores.
+                        </p>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+
+                        <a class="proto-blue-btn admin-only" href="{% url 'empresas' %}">
+                            <i class="fa-solid fa-building"></i>
+                            Ver Empresas Cadastradas
+                        </a>
+
+                        <a class="proto-green-btn admin-only" href="{% url 'pesquisas_add' %}">
+                            <i class="fa-solid fa-plus"></i>
+                            Nova Pesquisa
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAGENS DO DJANGO -->
+                {% if messages %}
+
+                <div class="messages-container">
+
+                    {% for message in messages %}
+
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- FILTROS -->
+                <form method="GET" class="proto-filters">
+
+                    <div class="proto-search proto-filter">
+
+                        <label for="busca">
+                            Pesquisar Pesquisa
+                        </label>
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text" id="busca" name="busca" placeholder="Código ou produto..."
+                            value="{{ busca }}">
+
+                    </div>
+
+
+                    <div class="proto-filter">
+
+                        <label for="situacao">
+                            Situação
+                        </label>
+
+                        <select name="situacao" id="situacao">
+
+                            <option value="">
+                                Todas as situações
+                            </option>
+
+                            {% for codigo, descricao in situacoes %}
+
+                            <option value="{{ codigo }}" {% if situacao_selecionada == codigo %} selected {% endif %}>
+                                {{ descricao }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit" class="proto-blue-btn">
+                        <i class="fa-solid fa-filter"></i>
+                        Filtrar
+                    </button>
+
+
+                    <a href="{% url 'pesquisas' %}" class="btn btn-secondary">
+                        Limpar filtros
+                    </a>
+
+                </form>
+
+
+                <!-- TABELA -->
+                <div class="table-wrap">
+
+                    <table class="proto-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Código</th>
+                                <th>Produto</th>
+                                <th>Participantes</th>
+                                <th>Situação</th>
+                                <th>Vencedor</th>
+                                <th>Ações</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for pesquisa in pesquisas %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>{{ pesquisa.codigo }}</strong>
+                                </td>
+
+
+                                <td>
+                                    {{ pesquisa.produto.nome }}
+                                </td>
+
+
+                                <td>
+                                    {{ pesquisa.propostas.count }}
+                                    empresa(s)
+                                </td>
+
+
+                                <td>
+
+                                    {% if pesquisa.situacao  ==  'A' %}
+
+                                    <span class="badge badge-warning">
+                                        {{ pesquisa.get_situacao_display }}
+                                    </span>
+
+                                    {% elif pesquisa.situacao  ==  'C' %}
+
+                                    <span class="badge badge-success">
+                                        {{ pesquisa.get_situacao_display }}
+                                    </span>
+
+                                    {% elif pesquisa.situacao  ==  'X' %}
+
+                                    <span class="badge badge-danger">
+                                        {{ pesquisa.get_situacao_display }}
+                                    </span>
+
+                                    {% else %}
+
+                                    {{ pesquisa.get_situacao_display }}
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if pesquisa.vencedor %}
+
+                                    {{ pesquisa.vencedor.empresa.nome }}
+
+                                    {% else %}
+
+                                    <span>Não definido</span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    <a href="{% url 'pesquisas_visu' pesquisa.pk %}" class="btn btn-secondary"
+                                        title="Visualizar pesquisa">
+
+                                        <i class="fa-solid fa-eye"></i>
+                                        Visualizar
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="6" style="text-align: center; padding: 25px;">
+
+                                    <i class="fa-solid fa-folder-open"></i>
+
+                                    <p>
+                                        Nenhuma pesquisa encontrada.
+                                    </p>
+
+                                    {% if busca or situacao_selecionada %}
+
+                                    <small>
+                                        Tente modificar os filtros utilizados.
+                                    </small>
+
+                                    {% else %}
+
+                                    <small>
+                                        Cadastre uma nova pesquisa para começar.
+                                    </small>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

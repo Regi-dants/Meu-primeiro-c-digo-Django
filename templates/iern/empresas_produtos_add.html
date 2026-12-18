@@ -1,0 +1,291 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisas - Sistema Financeiro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/dashboard.css' %}">
+</head>
+
+<body data-protegida="true">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+        <nav class="menu">
+            <a class="menu-item" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item active" href="{% url 'pesquisas' %}"><i class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas
+                Fiscais</a>
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+    </aside>
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <a href="{% url 'empresas_add' %}" class="voltar">
+            ⬅ Voltar
+        </a>
+
+        <div class="form-container">
+
+            <h3>Produtos da empresa</h3>
+
+            <p>
+                Cadastre os produtos fornecidos pela empresa:
+                <strong>{{ dados_empresa.nome }}</strong>
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ produtos_formset.management_form }}
+                {{ produtos_formset.non_form_errors }}
+
+                <div id="produtos-container">
+
+                    {% for produto in produtos_formset %}
+
+                    <div class="produto-form">
+
+                        <h4>Produto {{ forloop.counter }}</h4>
+
+                        {{ produto.id }}
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ produto.nome.label_tag }}
+                                {{ produto.nome }}
+                                {{ produto.nome.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ produto.categoria.label_tag }}
+                                {{ produto.categoria }}
+                                {{ produto.categoria.errors }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ produto.unidade_de_medida.label_tag }}
+                                {{ produto.unidade_de_medida }}
+                                {{ produto.unidade_de_medida.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ produto.quantidade.label_tag }}
+                                {{ produto.quantidade }}
+                                {{ produto.quantidade.errors }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ produto.preco.label_tag }}
+                                {{ produto.preco }}
+                                {{ produto.preco.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ produto.descricao.label_tag }}
+                                {{ produto.descricao }}
+                                {{ produto.descricao.errors }}
+                            </div>
+                        </div>
+
+                        <div style="display:none;">
+                            {{ produto.DELETE }}
+                        </div>
+
+                        <button type="button" class="remover-produto">
+                            Remover produto
+                        </button>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Modelo vazio usado pelo JavaScript -->
+                <template id="produto-template">
+
+                    <div class="produto-form">
+
+                        <h4>Novo produto</h4>
+
+                        {{ produtos_formset.empty_form.id }}
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ produtos_formset.empty_form.nome.label_tag }}
+                                {{ produtos_formset.empty_form.nome }}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ produtos_formset.empty_form.categoria.label_tag }}
+                                {{ produtos_formset.empty_form.categoria }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ produtos_formset.empty_form.unidade_de_medida.label_tag }}
+                                {{ produtos_formset.empty_form.unidade_de_medida }}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ produtos_formset.empty_form.quantidade.label_tag }}
+                                {{ produtos_formset.empty_form.quantidade }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ produtos_formset.empty_form.preco.label_tag }}
+                                {{ produtos_formset.empty_form.preco }}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ produtos_formset.empty_form.descricao.label_tag }}
+                                {{ produtos_formset.empty_form.descricao }}
+                            </div>
+                        </div>
+
+                        <div style="display:none;">
+                            {{ produtos_formset.empty_form.DELETE }}
+                        </div>
+
+                        <button type="button" class="remover-produto">
+                            Remover produto
+                        </button>
+
+                    </div>
+
+                </template>
+
+                <button type="button" id="adicionar-produto">
+                    + Adicionar produto
+                </button>
+
+
+
+                <div class="acoes-">
+                    <button type="submit" class="adicionar">
+                        Finalizar cadastro
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+
+    <script>
+        const container = document.getElementById('produtos-container');
+
+        const botaoAdicionar = document.getElementById('adicionar-produto');
+
+        const template = document.getElementById('produto-template');
+
+        const totalForms = document.getElementById('id_produtos-TOTAL_FORMS');
+
+        // Adicionar produto
+        if (container && botaoAdicionar && template && totalForms) {
+            // Seu código JavaScript aqui
+
+            botaoAdicionar.addEventListener('click', function () {
+
+                const numero = Number(totalForms.value);
+
+                const novoProduto = document.createElement('div');
+
+                novoProduto.innerHTML = template.innerHTML.replaceAll(
+                    '__prefix__',
+                    numero
+                );
+
+                container.appendChild(novoProduto.firstElementChild);
+
+                totalForms.value = numero + 1;
+
+            });
+
+
+            // Remover produto
+            container.addEventListener('click', function (event) {
+
+                if (event.target.classList.contains('remover-produto')) {
+
+                    const produto = event.target.closest('.produto-form');
+
+                    const campoDelete = produto.querySelector(
+                        'input[name$="-DELETE"]'
+                    );
+
+                    campoDelete.checked = true;
+
+                    produto.style.display = 'none';
+
+                }
+
+            });
+        }
+    </script>
+
+
+</body>
+
+</html>

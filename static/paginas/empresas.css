@@ -1,0 +1,229 @@
+
+/* =====================================
+   VISUALIZAÇÃO DE EMPRESAS
+===================================== */
+
+.empresa-dados {
+    padding: 24px;
+}
+
+.empresa-identificacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+}
+
+.empresa-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.empresa-titulo i {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.empresa-titulo h3 {
+    font-size: 22px;
+    color: var(--text);
+}
+
+.empresa-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-adimplente {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-inadimplente {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.empresa-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+}
+
+.empresa-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px 10px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+}
+
+.empresa-info-item strong {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empresa-info-item span {
+    color: var(--text);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.section-heading h3 i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.historico-total {
+    background: #e8eefc;
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .empresa-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .empresa-titulo h3 {
+        font-size: 18px;
+    }
+}
+
+
+/* ========================================
+   FORMULÁRIOS DE EMPRESAS
+======================================== */
+
+.empresa-form-container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 28px;
+}
+
+.empresa-form-cabecalho {
+    margin-bottom: 28px;
+}
+
+.empresa-form-cabecalho h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 7px;
+}
+
+.empresa-form-cabecalho p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.empresa-form-secao {
+    margin-bottom: 25px;
+}
+
+.empresa-form-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 22px;
+}
+
+.empresa-form-titulo i {
+    color: #3f8abd;
+}
+
+.empresa-campos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.empresa-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.empresa-campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.empresa-campo input,
+.empresa-campo select,
+.empresa-campo textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.empresa-campo input:focus,
+.empresa-campo select:focus,
+.empresa-campo textarea:focus {
+    outline: none;
+    border-color: #3f8abd;
+    box-shadow: 0 0 0 3px rgba(63, 138, 189, 0.13);
+}
+
+.empresa-campo ul.errorlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.empresa-form-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 700px) {
+    .empresa-form-container {
+        margin: 15px auto;
+        padding: 20px;
+    }
+
+    .empresa-campos-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .empresa-form-acoes {
+        flex-direction: column;
+    }
+
+    .empresa-form-acoes .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

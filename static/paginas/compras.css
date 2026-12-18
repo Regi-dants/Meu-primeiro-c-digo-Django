@@ -1,0 +1,468 @@
+
+/* =====================================
+   VISUALIZAÇÃO DE COMPRA
+===================================== */
+
+.compra-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.compra-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.compra-cabecalho h1 {
+    color: var(--text);
+    font-size: 25px;
+}
+
+.compra-cabecalho p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.compra-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.compra-card {
+    padding: 24px;
+    background: var(--card, #fff);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    min-width: 0;
+}
+
+.compra-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.compra-section-title h3 {
+    color: var(--text);
+    font-size: 19px;
+}
+
+.compra-section-title h3 i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.compra-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+}
+
+.compra-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px 10px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+}
+
+.compra-info-item strong,
+.compra-descricao strong {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.compra-info-item span {
+    color: var(--text);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.compra-descricao {
+    margin-top: 18px;
+    padding: 14px 10px 0;
+    border-top: 1px solid var(--border);
+}
+
+.compra-descricao p {
+    margin-top: 8px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+/* TABELA DE PRODUTOS */
+
+.compra-tabela {
+    width: 100%;
+}
+
+.compra-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 18px;
+    margin-top: 15px;
+    border-top: 2px solid var(--border);
+}
+
+.compra-total span {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.compra-total strong {
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.compra-vazio {
+    padding: 22px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* DESPESA */
+.form-container
+.compra-aviso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 7px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 14px;
+}
+
+/* HISTÓRICO */
+
+.compra-contador {
+    background: #e8eefc;
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.compra-historico-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.compra-historico-item {
+    padding: 16px;
+    border-left: 3px solid var(--primary2);
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.compra-historico-topo {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.compra-historico-topo strong {
+    color: var(--text);
+}
+
+.compra-historico-topo span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.compra-historico-valores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.compra-historico-valores small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.compra-historico-valores p {
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.compra-historico-justificativa {
+    margin-top: 14px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.compra-historico-justificativa strong {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.compra-historico-justificativa p {
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.compra-historico-usuario {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 760px) {
+    .compra-card {
+        padding: 16px;
+    }
+
+    .compra-cabecalho {
+        align-items: flex-start;
+    }
+
+    .compra-cabecalho h1 {
+        font-size: 21px;
+    }
+
+    .compra-acoes {
+        width: 100%;
+    }
+
+    .compra-acoes a {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .compra-info-grid,
+    .compra-historico-valores {
+        grid-template-columns: 1fr;
+    }
+
+    .compra-total {
+        justify-content: space-between;
+    }
+}
+
+/* =====================================
+   FORMULÁRIOS DE COMPRA
+===================================== */
+
+.compra-form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.compra-form-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.compra-form-cabecalho h2 {
+    color: var(--text);
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.compra-form-cabecalho p,
+.compra-form-descricao {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.compra-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.compra-form-secao {
+    padding: 24px;
+    background: var(--card, #fff);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    min-width: 0;
+}
+
+.compra-form-titulo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 15px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.compra-form-titulo i {
+    color: var(--primary);
+}
+
+.compra-campos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+}
+
+.compra-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.compra-campo label,
+.compra-produto-form label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.compra-campo input,
+.compra-campo select,
+.compra-campo textarea,
+.compra-produto-form input:not([type="checkbox"]),
+.compra-produto-form select,
+.compra-produto-form textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.compra-campo ul.errorlist,
+.compra-produto-form ul.errorlist {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--danger);
+    font-size: 13px;
+}
+
+.compra-produtos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.compra-produto-form {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    min-width: 0;
+}
+
+.compra-produto-form h5 {
+    margin-bottom: 15px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.compra-produto-form p {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.compra-produto-form p:has(input[name$="-DELETE"]) {
+    display: none;
+}
+
+.compra-produto-form input[type="checkbox"] {
+    width: auto;
+}
+
+.compra-form-descricao {
+    margin: -5px 0 18px;
+}
+
+.compra-justificativa-campo textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.compra-form-acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.compra-form-acoes .btn {
+    min-width: 145px;
+    justify-content: center;
+}
+
+/* RESPONSIVIDADE DOS FORMULÁRIOS */
+
+@media (max-width: 760px) {
+    .compra-form-secao {
+        padding: 16px;
+    }
+
+    .compra-form-cabecalho h2 {
+        font-size: 21px;
+    }
+
+    .compra-form-titulo {
+        font-size: 17px;
+    }
+
+    .compra-campos-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .compra-produto-form {
+        padding: 14px;
+    }
+
+    .compra-produto-form p {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .compra-form-acoes {
+        width: 100%;
+    }
+
+    .compra-form-acoes .btn {
+        flex: 1;
+    }
+}
+
+.compra-form-container {
+    width: 100%;
+    max-width: 1000px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}

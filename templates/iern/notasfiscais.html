@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas Fiscais - Sistema Financeiro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/dashboard.css' %}">
+</head>
+
+<body data-protegida="true">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+        <nav class="menu">
+            <a class="menu-item" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item" href="{% url 'pesquisas' %}"><i
+                    class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item active" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas
+                Fiscais</a>
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+            {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+    </aside>
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+    <main class="main">
+        <section class="page active" id="notas">
+            <div class="proto-page">
+                <div class="proto-title-row">
+                    <div>
+                        <h1>Notas Fiscais</h1>
+                        <p>Gerencie as notas fiscais vinculadas às compras realizadas</p>
+                    </div>
+                    <a href="{% url 'notasfiscais_add' %}" class="proto-blue-btn">
+    <i class="fa-solid fa-plus"></i> Nova nota fiscal
+</a>
+                </div>
+                <div class="proto-filters">
+                    <div class="proto-search proto-filter"><label>Pesquisar</label><i
+                            class="fa-solid fa-magnifying-glass"></i><input id="searchNotas"
+                            placeholder="Digite um fornecedor" oninput=""></div>
+                    <div class="proto-filter"><label>Período</label><select>
+                            <option>Todos</option>
+                        </select></div>
+                    <div class="proto-filter"><label>Fornecedor</label><select id="filtroFornecedorNotas" onchange="">
+                            <option>Todos os fornecedores</option>
+                        </select></div>
+                    <button class="proto-gray-btn" type="reset">
+                        <i class="fa-solid fa-filter-circle-xmark"></i>
+                        Limpar filtros
+                    </button>
+                </div>
+                <div class="table-wrap">
+                    <table class="proto-table">
+                        <thead>
+                            <tr>
+                                <th>Número da Nota</th>
+                                <th>Fornecedor</th>
+                                <th>Compra</th>
+                                <th>Data de Emissão</th>
+                                <th>Valor R$</th>
+                                <th>Arquivo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for nota in notas %}
+                            <tr>
+                                <td>{{ nota.numero }}</td>
+
+                                <td>{{ nota.compra.empresa.nome }}</td>
+
+                                <td>
+                                    Compra #{{ nota.compra.id }}
+                                </td>
+
+                                <td>{{ nota.data_emissao|date:"d/m/Y" }}</td>
+
+                                <td>
+                                    R$ {{ nota.valor|floatformat:2 }}
+                                </td>
+
+                                <td>
+                                    <a href="{{ nota.arquivo.url }}" target="_blank" rel="noopener noreferrer">
+                                        <i class="fa-solid fa-file-arrow-down"></i>
+                                        Visualizar
+                                    </a>
+                                </td>
+
+                                <td>
+                                    —
+                                </td>
+                            </tr>
+
+                            {% empty %}
+                            <tr>
+                                <td colspan="7">
+                                    Nenhuma nota fiscal cadastrada.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+   
+
+</body>
+
+</html>

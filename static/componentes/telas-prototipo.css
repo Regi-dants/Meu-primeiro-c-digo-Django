@@ -1,0 +1,514 @@
+/* TELAS-PROTOTIPO */
+.pie-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px
+        }
+
+.pie {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: conic-gradient(#477cf0 0 41%, #ffd857 41% 67%, #7dd94f 67% 86%, #f04b59 86% 100%)
+        }
+
+.legend {
+            display: grid;
+            gap: 10px;
+            margin-left: 25px
+        }
+
+.legend span {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+.dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block
+        }
+
+.actions {
+            display: flex;
+            gap: 7px
+        }
+
+.searchbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px
+        }
+
+.searchbar input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px
+        }
+
+/* Formulário de novo usuário */
+        .user-subview {
+            display: none
+        }
+
+.proto-u-field {
+            margin-bottom: 10px
+        }
+
+.proto-u-field label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            color: #111;
+            margin-bottom: 4px
+        }
+
+.proto-u-field label i {
+            font-size: 26px
+        }
+
+.proto-u-field input,
+        .proto-u-field select {
+            width: 100%;
+            height: 32px;
+            border: 1.5px solid #111;
+            border-radius: 18px;
+            background: #f7f8fa;
+            padding: 4px 12px;
+            font-size: 16px;
+            outline: none
+        }
+
+.proto-register-wrap {
+            text-align: center;
+            margin-top: 125px
+        }
+
+/* Tela de perfil do usuário */
+        .proto-profile-screen {
+            padding-top: 3px
+        }
+
+.proto-avatar-large {
+            width: 116px;
+            height: 116px;
+            border-radius: 50%;
+            background: #5d8cf4;
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 64px;
+            overflow: hidden
+        }
+
+.proto-avatar-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+.proto-photo-actions h3 {
+            font-size: 22px;
+            margin-bottom: 5px
+        }
+
+.proto-file-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ddd;
+            border-radius: 14px;
+            padding: 4px 10px;
+            margin-bottom: 10px;
+            width: 215px;
+            font-size: 18px
+        }
+
+/* ========================= VISUAL DAS OUTRAS TELAS ========================= */
+        .proto-page {
+            padding: 0 4px 24px;
+            background: #fff;
+            min-height: calc(100vh - 130px)
+        }
+
+.proto-small-back {
+            background: #2d6ee9;
+            color: #fff;
+            border: 0;
+            border-radius: 15px;
+            padding: 3px 13px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-bottom: 10px
+        }
+
+.proto-panel {
+            background: #fff;
+            border: 1px solid #969696;
+            box-shadow: -3px 5px 0 #7e7e7e;
+            padding: 18px
+        }
+
+.proto-panel h3 {
+            text-align: center;
+            margin-bottom: 13px;
+            font-size: 18px
+        }
+
+.proto-row-actions {
+            display: flex;
+            justify-content: center;
+            gap: 6px
+        }
+
+.proto-round-action {
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            border: 0;
+            background: #f3f4f6;
+            cursor: pointer;
+            font-size: 12px
+        }
+
+.proto-round-action.eye {
+            color: #111
+        }
+
+.proto-round-action.edit {
+            color: #2d6ee9
+        }
+
+.proto-round-action.trash {
+            color: #ef4444
+        }
+
+.proto-filters {
+            display: flex;
+            align-items: flex-end;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 12px 0 26px
+        }
+
+.proto-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+.proto-filter label {
+            font-weight: 800;
+            font-size: 14px
+        }
+
+.proto-filter select,
+        .proto-filter input {
+            min-width: 135px;
+            height: 31px;
+            border: 1px solid #999;
+            border-radius: 12px;
+            background: #f4f4f4;
+            padding: 3px 10px
+        }
+
+.proto-search {
+            position: relative
+        }
+
+.proto-search input {
+            min-width: 190px;
+            padding-left: 33px
+        }
+
+.proto-search i {
+            position: absolute;
+            left: 11px;
+            bottom: 8px;
+            color: #555
+        }
+
+.proto-two-col {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 16px;
+            align-items: start
+        }
+
+.proto-source-list {
+            border: 1px solid #333;
+            background: #fff;
+            box-shadow: -3px 4px 0 #777
+        }
+
+.proto-source-list h3 {
+            font-size: 18px;
+            padding: 10px 12px;
+            border-bottom: 1px solid #ccc
+        }
+
+.proto-source-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 12px;
+            font-size: 16px;
+            cursor: pointer
+        }
+
+.proto-source-item.active {
+            background: #2f6ff0;
+            color: #fff
+        }
+
+.proto-source-icon {
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 800
+        }
+
+.proto-resource-card {
+            display: grid;
+            grid-template-columns: 1fr 160px;
+            gap: 20px
+        }
+
+.proto-resource-info {
+            border: 1px solid #333;
+            background: #fff;
+            box-shadow: -3px 4px 0 #777;
+            padding: 12px 16px
+        }
+
+.proto-resource-info h3 {
+            text-align: center;
+            margin-bottom: 10px
+        }
+
+.proto-resource-info p {
+            margin: 8px 0;
+            font-size: 14px
+        }
+
+.proto-resource-actions {
+            display: grid;
+            gap: 14px
+        }
+
+.proto-report-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 12px
+        }
+
+.proto-report-types,
+        .proto-report-filters {
+            border: 1px solid #aaa;
+            padding: 18px;
+            background: #fff;
+            min-height: 255px
+        }
+
+.proto-report-types h3,
+        .proto-report-filters h3 {
+            font-size: 17px;
+            margin-bottom: 18px
+        }
+
+.proto-report-filter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 28px
+        }
+
+.proto-report-filter-grid label {
+            display: block;
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 5px
+        }
+
+.proto-report-filter-grid input,
+        .proto-report-filter-grid select {
+            width: 100%;
+            height: 33px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            padding: 4px 9px
+        }
+
+.proto-form-sheet {
+            width: min(720px, 94%);
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #777;
+            box-shadow: -4px 7px 0 #888;
+            padding: 20px 45px 24px
+        }
+
+.proto-form-sheet h2 {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 20px
+        }
+
+.proto-sheet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 28px
+        }
+
+.proto-sheet-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px
+        }
+
+.proto-sheet-field.full {
+            grid-column: 1/-1
+        }
+
+.proto-sheet-field label {
+            font-size: 14px;
+            font-weight: 700
+        }
+
+.proto-sheet-field input,
+        .proto-sheet-field select,
+        .proto-sheet-field textarea {
+            border: 1px solid #999;
+            border-radius: 8px;
+            min-height: 31px;
+            background: #f6f6f6;
+            padding: 5px 9px
+        }
+
+.proto-sheet-field textarea {
+            min-height: 65px
+        }
+
+.proto-sheet-actions {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+            margin-top: 18px
+        }
+
+.proto-pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            align-items: center;
+            margin-top: 18px;
+            font-size: 12px
+        }
+
+.proto-pagination span {
+            width: 22px;
+            height: 22px;
+            border: 1px solid #aaa;
+            display: grid;
+            place-items: center
+        }
+
+
+        /* =========================================
+   GERENCIAMENTO DE USUÁRIOS
+========================================= */
+
+.user-proto-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.user-list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.user-list-title h1 {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.user-list-title p {
+    margin-top: 5px;
+    color: #64748b;
+}
+
+.proto-users-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.proto-users-table th,
+.proto-users-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.proto-users-table th {
+    background: #edf2fc;
+    color: #263f78;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.proto-users-table td {
+    font-size: 14px;
+}
+
+.proto-user-form-card {
+    width: min(720px, 100%);
+    margin: 0 auto;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.proto-user-form-card h2 {
+    margin-bottom: 24px;
+    color: #1e293b;
+    font-size: 22px;
+}
+
+.proto-u-field label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.proto-u-field input,
+.proto-u-field select {
+    height: 42px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.proto-register-wrap {
+    margin-top: 24px;
+}
+
+.proto-users-table .empty-users {
+    text-align: center;
+    color: #64748b;
+    padding: 24px;
+}

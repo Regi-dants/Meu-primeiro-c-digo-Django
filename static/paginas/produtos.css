@@ -1,0 +1,297 @@
+/* Estilos específicos da página produtos. */
+
+/* =====================================
+   VISUALIZAÇÃO DE OFERTA
+===================================== */
+
+.oferta-dados {
+    padding: 24px;
+}
+
+.oferta-identificacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+}
+
+.oferta-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.oferta-titulo i {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.oferta-titulo h3 {
+    color: var(--text);
+    font-size: 22px;
+}
+
+.oferta-preco {
+    background: #e8eefc;
+    color: var(--primary);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.oferta-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+}
+
+.oferta-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px 10px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+}
+
+.oferta-info-item strong {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.oferta-info-item span {
+    color: var(--text);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .oferta-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .oferta-titulo h3 {
+        font-size: 18px;
+    }
+
+    .oferta-preco {
+        font-size: 17px;
+    }
+}
+
+
+/* ========================================
+   FORMULÁRIOS DE PRODUTOS
+======================================== */
+
+.produto-form-container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 28px;
+}
+
+.produto-form-cabecalho {
+    margin-bottom: 28px;
+}
+
+.produto-form-cabecalho h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 7px;
+}
+
+.produto-form-cabecalho p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.produto-form-secao {
+    margin-bottom: 30px;
+}
+
+.produto-form-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 22px;
+}
+
+.produto-form-titulo i {
+    color: #3f8abd;
+}
+
+.produto-campos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.produto-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.produto-campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.produto-campo input,
+.produto-campo select,
+.produto-campo textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.produto-campo textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.produto-campo input:focus,
+.produto-campo select:focus,
+.produto-campo textarea:focus {
+    outline: none;
+    border-color: #3f8abd;
+    box-shadow: 0 0 0 3px rgba(63, 138, 189, 0.13);
+}
+
+.produto-campo ul.errorlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+/* OFERTAS */
+
+.produto-ofertas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.produto-oferta-card {
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f9fafb;
+}
+
+.produto-oferta-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.produto-oferta-cabecalho h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.produto-oferta-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.produto-oferta-acoes {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.produto-remover-oferta {
+    border: none;
+    background: #dc2626;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.produto-remover-oferta:hover {
+    background: #b91c1c;
+}
+
+.produto-adicionar-oferta {
+    align-self: flex-start;
+    border: none;
+    background: #3f8abd;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.produto-adicionar-oferta:hover {
+    background: #3275a3;
+}
+
+.produto-form-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 700px) {
+    .produto-form-container {
+        margin: 15px auto;
+        padding: 20px;
+    }
+
+    .produto-campos-grid,
+    .produto-oferta-campos {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .produto-form-acoes {
+        flex-direction: column;
+    }
+
+    .produto-form-acoes .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .produto-adicionar-oferta {
+        width: 100%;
+    }
+}
+
+
+.produto-campo-largo {
+    grid-column: 1 / -1;
+}
+

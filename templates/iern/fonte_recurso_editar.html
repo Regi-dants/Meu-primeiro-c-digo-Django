@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Fonte - IERN Finance</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/compras.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/recursos.css' %}">
+</head>
+
+<body data-protegida="true">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+
+        <nav class="menu">
+            <a class="menu-item" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item active" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item" href="{% url 'pesquisas' %}"><i
+                    class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas
+                Fiscais</a>
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+    </aside>
+
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+    <main class="main">
+    <div class="form-container compra-form-container">
+
+        <div class="compra-form-cabecalho">
+            <div>
+                <h2>Editar Fonte de Recurso</h2>
+                <p>Atualize as informações e as categorias aceitas pela fonte.</p>
+                <p><strong>Fonte:</strong> {{ fonte.nome }}</p>
+            </div>
+        </div>
+
+        <form method="POST" class="compra-formulario">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <section class="compra-form-secao">
+
+                <h4 class="compra-form-titulo">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                    Informações da fonte
+                </h4>
+
+                <div class="compra-campos-grid">
+
+                    <div class="compra-campo">
+                        {{ form.nome.label_tag }}
+                        {{ form.nome }}
+                        {{ form.nome.errors }}
+                    </div>
+
+                    <div class="compra-campo">
+                        {{ form.detalhes.label_tag }}
+                        {{ form.detalhes }}
+                        {{ form.detalhes.errors }}
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="compra-form-secao">
+
+                <h4 class="compra-form-titulo">
+                    <i class="fa-solid fa-list-check"></i>
+                    Categorias aceitas
+                </h4>
+
+                <p class="compra-form-descricao">
+                    Defina quais categorias poderão utilizar esta fonte.
+                </p>
+
+                <div class="compra-campos-grid categorias-grid">
+
+                    <div class="compra-campo categoria-opcao">
+                        <label for="{{ form.aceita_capital.id_for_label }}" class="categoria-label">
+                            {{ form.aceita_capital }}
+                            <span>Capital</span>
+                        </label>
+                        {{ form.aceita_capital.errors }}
+                    </div>
+
+                    <div class="compra-campo categoria-opcao">
+                        <label for="{{ form.aceita_custeio.id_for_label }}" class="categoria-label">
+                            {{ form.aceita_custeio }}
+                            <span>Custeio</span>
+                        </label>
+                        {{ form.aceita_custeio.errors }}
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="compra-form-acoes">
+                <button type="submit" class="btn btn-primary">
+                    Salvar alterações
+                </button>
+
+                <a href="{% url 'recursos' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+    </div>
+</main>
+
+</body>
+
+</html>

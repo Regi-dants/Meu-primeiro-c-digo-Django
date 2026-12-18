@@ -1,0 +1,637 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Concluir Pesquisa - IERN Finance</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+
+    <style>
+        .concluir-container {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .concluir-cabecalho {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .concluir-card {
+            background: #fff;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .concluir-card h3 {
+            margin-bottom: 16px;
+        }
+
+        .informacoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .informacao-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .informacao-item small {
+            color: #777;
+        }
+
+        .menor-preco {
+            color: #16834a;
+            font-weight: 700;
+        }
+
+        .linha-menor-preco {
+            background: #eaf7ee;
+        }
+
+        .aviso-menor-preco {
+            padding: 14px;
+            border-radius: 7px;
+            background: #eaf7ee;
+            color: #176b3a;
+            margin-top: 15px;
+        }
+
+        .campo-conclusao {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .campo-conclusao label {
+            font-weight: 600;
+        }
+
+        .campo-conclusao select,
+        .campo-conclusao textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .campo-conclusao textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .campo-conclusao select:focus,
+        .campo-conclusao textarea:focus {
+            outline: none;
+            border-color: #3976e8;
+        }
+
+        .justificativa-container {
+            display: none;
+            padding: 16px;
+            border: 1px solid #f0c36d;
+            background: #fff9e9;
+            border-radius: 8px;
+        }
+
+        .justificativa-container.visivel {
+            display: block;
+        }
+
+        .justificativa-container h4 {
+            margin-bottom: 8px;
+            color: #856404;
+        }
+
+        .justificativa-container p {
+            margin-bottom: 12px;
+            color: #745b20;
+        }
+
+        .alerta-formulario {
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .acoes-formulario {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .texto-secundario {
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .concluir-card {
+                padding: 15px;
+            }
+
+            .acoes-formulario {
+                flex-direction: column;
+            }
+
+            .acoes-formulario a,
+            .acoes-formulario button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body data-protegida="true">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+
+        <nav class="menu">
+
+            <a class="menu-item" href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a class="menu-item" href="{% url 'recursos' %}">
+                <i class="fa-solid fa-sack-dollar"></i>
+                Recursos
+            </a>
+
+            <a class="menu-item active" href="{% url 'pesquisas' %}">
+                <i class="fa-solid fa-magnifying-glass-dollar"></i>
+                Pesquisas
+            </a>
+
+            <a class="menu-item" href="{% url 'compras' %}">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Compras
+            </a>
+
+            <a class="menu-item" href="{% url 'produtos' %}">
+                <i class="fa-solid fa-box"></i>
+                Produtos
+            </a>
+
+            <a class="menu-item" href="{% url 'relatorios' %}">
+                <i class="fa-solid fa-chart-column"></i>
+                Relatórios
+            </a>
+
+            <a class="menu-item" href="{% url 'notasfiscais' %}">
+                <i class="fa-solid fa-file-invoice"></i>
+                Notas Fiscais
+            </a>
+
+           {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+
+            <a class="menu-item" href="{% url 'configuracoes' %}">
+                <i class="fa-solid fa-gear"></i>
+                Configurações
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+
+    <!-- CONTEÚDO -->
+    <main class="main">
+
+        <div class="proto-page concluir-container">
+
+            <!-- CABEÇALHO -->
+            <div class="concluir-cabecalho">
+
+                <div>
+
+                    <h1>Selecionar vencedora</h1>
+
+                    <p>
+                        Pesquisa {{ pesquisa.codigo }}
+                    </p>
+
+                </div>
+
+                <a href="{% url 'pesquisas_visu' pesquisa.pk %}"
+                    class="btn btn-secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar à pesquisa
+
+                </a>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES DA PESQUISA -->
+            <section class="concluir-card">
+
+                <h3>
+                    <i class="fa-solid fa-circle-info"></i>
+                    Informações da pesquisa
+                </h3>
+
+                <div class="informacoes-grid">
+
+                    <div class="informacao-item">
+
+                        <small>Código</small>
+
+                        <strong>{{ pesquisa.codigo }}</strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Produto</small>
+
+                        <strong>{{ pesquisa.produto.nome }}</strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Participantes</small>
+
+                        <strong>{{ pesquisa.propostas.count }} empresa(s)</strong>
+
+                    </div>
+
+                    <div class="informacao-item">
+
+                        <small>Data de criação</small>
+
+                        <strong>
+                            {{ pesquisa.data_criacao|date:"d/m/Y H:i" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMPARAÇÃO DE PROPOSTAS -->
+            <section class="concluir-card">
+
+                <h3>
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    Comparação das propostas
+                </h3>
+
+                <p class="texto-secundario">
+                    Confira os preços antes de selecionar a empresa vencedora.
+                </p>
+
+                <div class="table-wrap">
+
+                    <table class="proto-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Empresa</th>
+                                <th>CNPJ</th>
+                                <th>Preço ofertado</th>
+                                <th>Classificação</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for proposta in pesquisa.propostas.all %}
+
+                            <tr class="{% if forloop.first %}linha-menor-preco{% endif %}">
+
+                                <td>
+                                    <strong>
+                                        {{ proposta.empresa.nome }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {{ proposta.empresa.cnpj }}
+                                </td>
+
+                                <td>
+
+                                    {% if forloop.first %}
+
+                                    <strong class="menor-preco">
+                                        R$ {{ proposta.preco|floatformat:2 }}
+                                    </strong>
+
+                                    {% else %}
+
+                                    R$ {{ proposta.preco|floatformat:2 }}
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if forloop.first %}
+
+                                    <span class="menor-preco">
+                                        <i class="fa-solid fa-medal"></i>
+                                        Menor preço
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="texto-secundario">
+                                        Outra proposta
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% with menor=pesquisa.propostas.all.0 %}
+
+                {% if menor %}
+
+                <div class="aviso-menor-preco">
+
+                    <strong>
+                        <i class="fa-solid fa-trophy"></i>
+                        Menor preço identificado:
+                    </strong>
+
+                    {{ menor.empresa.nome }} —
+
+                    R$ {{ menor.preco|floatformat:2 }}
+
+                </div>
+
+                {% endif %}
+
+                {% endwith %}
+
+            </section>
+
+
+            <!-- FORMULÁRIO DE CONCLUSÃO -->
+            <section class="concluir-card">
+
+                <h3>
+                    <i class="fa-solid fa-trophy"></i>
+                    Definir empresa vencedora
+                </h3>
+
+                <p class="texto-secundario">
+                    Selecione a empresa que será declarada vencedora da pesquisa.
+                </p>
+
+                <form method="POST" id="formConclusao">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+
+                    <div class="alerta-formulario">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- VENCEDOR -->
+                    <div class="campo-conclusao">
+
+                        {{ form.vencedor.label_tag }}
+
+                        {{ form.vencedor }}
+
+                        {% if form.vencedor.errors %}
+
+                        <div class="alerta-formulario">
+                            {{ form.vencedor.errors }}
+                        </div>
+
+                        {% endif %}
+
+                        {% if form.vencedor.help_text %}
+
+                        <small class="texto-secundario">
+                            {{ form.vencedor.help_text }}
+                        </small>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- JUSTIFICATIVA -->
+                    <div class="justificativa-container"
+                        id="justificativa-container">
+
+                        <h4>
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            Justificativa necessária
+                        </h4>
+
+                        <p>
+                            A empresa escolhida não apresentou o menor preço.
+                            Explique o motivo da escolha.
+                        </p>
+
+                        <div class="campo-conclusao">
+
+                            {{ form.justificativa.label_tag }}
+
+                            {{ form.justificativa }}
+
+                            {% if form.justificativa.errors %}
+
+                            <div class="alerta-formulario">
+                                {{ form.justificativa.errors }}
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AÇÕES -->
+                    <div class="acoes-formulario">
+
+                        <a href="{% url 'pesquisas_visu' pesquisa.pk %}"
+                            class="btn btn-secondary">
+
+                            Cancelar
+
+                        </a>
+
+                        <button type="submit" class="proto-green-btn">
+
+                            <i class="fa-solid fa-check"></i>
+                            Confirmar conclusão
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const campoVencedor = document.getElementById('id_vencedor');
+
+        const campoJustificativa = document.getElementById(
+            'justificativa-container'
+        );
+
+        const formConclusao = document.getElementById('formConclusao');
+
+        const menorPrecoId = "{% with menor=pesquisa.propostas.all.0 %}{{ menor.pk }}{% endwith %}";
+
+
+        // Mostrar justificativa quando a escolhida
+        // não for a empresa de menor preço.
+        function verificarVencedora() {
+
+            if (!campoVencedor || !campoJustificativa) {
+                return;
+            }
+
+            const vencedorSelecionado = campoVencedor.value;
+
+            const precisaJustificar = (
+                vencedorSelecionado &&
+                vencedorSelecionado !== menorPrecoId
+            );
+
+            campoJustificativa.classList.toggle(
+                'visivel',
+                precisaJustificar
+            );
+
+        }
+
+
+        if (campoVencedor) {
+
+            campoVencedor.addEventListener(
+                'change',
+                verificarVencedora
+            );
+
+            // Executar ao carregar a página.
+            verificarVencedora();
+
+        }
+
+
+        // Confirmação antes de concluir.
+        if (formConclusao) {
+
+            formConclusao.addEventListener('submit', function (event) {
+
+                const confirmar = confirm(
+                    'Tem certeza de que deseja concluir esta pesquisa? ' +
+                    'Depois da conclusão, ela não poderá mais ser editada.'
+                );
+
+                if (!confirmar) {
+                    event.preventDefault();
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

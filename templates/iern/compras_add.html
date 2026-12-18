@@ -1,0 +1,349 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Compra - IERN Finance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/compras.css' %}">
+
+
+</head>
+
+<body data-protegida="true">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+        <nav class="menu">
+            <a class="menu-item" href="{% url 'dashboard' %}"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a class="menu-item" href="{% url 'recursos' %}"><i class="fa-solid fa-sack-dollar"></i>Recursos</a>
+            <a class="menu-item" href="{% url 'pesquisas' %}"><i
+                    class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas</a>
+            <a class="menu-item active" href="{% url 'compras' %}"><i class="fa-solid fa-cart-shopping"></i>Compras</a>
+            <a class="menu-item" href="{% url 'produtos' %}"><i class="fa-solid fa-box"></i>Produtos</a>
+            <a class="menu-item" href="{% url 'relatorios' %}"><i class="fa-solid fa-chart-column"></i>Relatórios</a>
+            <a class="menu-item" href="{% url 'notasfiscais' %}"><i class="fa-solid fa-file-invoice"></i>Notas
+                Fiscais</a>
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+            <a class="menu-item" href="{% url 'configuracoes' %}"><i class="fa-solid fa-gear"></i>Configurações</a>
+        </nav>
+    </aside>
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+    <main class="main">
+        <div class="form-container compra-form-container">
+
+            <div class="compra-form-cabecalho">
+                <div>
+                    <h2>Nova Compra</h2>
+                    <p>Preencha as informações para registrar uma nova compra.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="compra-formulario">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <section class="compra-form-secao">
+                    <h4 class="compra-form-titulo">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        Informações da compra
+                    </h4>
+
+                    <div class="compra-campos-grid">
+                        <div class="compra-campo">
+                            {{ form.empresa.label_tag }}
+                            {{ form.empresa }}
+                            {{ form.empresa.errors }}
+                        </div>
+
+                        <div class="compra-campo">
+                            {{ form.fonte.label_tag }}
+                            {{ form.fonte }}
+                            {{ form.fonte.errors }}
+                        </div>
+
+                        <div class="compra-campo">
+                            {{ form.categoria.label_tag }}
+                            {{ form.categoria }}
+                            {{ form.categoria.errors }}
+                        </div>
+
+                        <div class="compra-campo">
+                            {{ form.data_compra.label_tag }}
+                            {{ form.data_compra }}
+                            {{ form.data_compra.errors }}
+                        </div>
+                    </div>
+                </section>
+
+                <hr style="margin-top: 5px;">
+                <section class="compra-form-secao compra-produtos-secao">
+
+                    <h4 class="compra-form-titulo">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        Produtos da compra
+                    </h4>
+
+                    {{ formset.management_form }}
+                    {{ formset.non_form_errors }}
+
+                    <div id="produtos-container" class="compra-produtos-lista">
+
+                        {% for item in formset %}
+                        <div class="card-item-compra produto-form compra-produto-form">
+
+                            <h5>Produto {{ forloop.counter }}</h5>
+
+                            {{ item.id }}
+
+                            {{ item.as_p }}
+
+                            <button type="button" class="btn btn-secondary remover-produto">
+                                Remover produto
+                            </button>
+
+                        </div>
+                        {% endfor %}
+                        <template id="produto-template">
+
+                            <div class="card-item-compra produto-form compra-produto-form">
+
+                                <h5>Novo produto</h5>
+
+                                {{ formset.empty_form.id }}
+
+                                {{ formset.empty_form.as_p }}
+
+                                <button type="button" class="btn btn-secondary remover-produto">
+                                    Remover produto
+                                </button>
+
+                            </div>
+
+                        </template>
+
+                    </div>
+
+                    <button type="button" id="adicionar-produto" class="btn btn-secondary">
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar produto
+                    </button>
+                </section>
+
+                <div class="compra-form-acoes">
+                    <button type="submit" class="btn btn-primary">Registrar Compra</button>
+                    <a href="{% url 'compras' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+
+
+
+    <script>
+        const container = document.getElementById('produtos-container');
+        const botaoAdicionar = document.getElementById('adicionar-produto');
+        const template = document.getElementById('produto-template');
+
+        const totalForms = document.getElementById(
+            'id_{{ formset.prefix }}-TOTAL_FORMS'
+        );
+
+        const campoEmpresa = document.getElementById('id_empresa');
+
+        // ======================================
+        // PREÇO AUTOMÁTICO
+        // ======================================
+
+        function preencherPreco(campoProduto) {
+            const produtoSelecionado = campoProduto.selectedOptions[0];
+
+            if (!produtoSelecionado || !produtoSelecionado.value) {
+                return;
+            }
+
+            const empresaId = campoEmpresa.value;
+
+            if (!empresaId) {
+                return;
+            }
+
+            const precos = JSON.parse(
+                produtoSelecionado.dataset.precos || '{}'
+            );
+
+            const preco = precos[empresaId];
+
+            const formulario = campoProduto.closest('.produto-form');
+
+            const campoPreco = formulario.querySelector(
+                'input[name$="-preco_unitario"]'
+            );
+
+            if (campoPreco && preco !== undefined) {
+                campoPreco.value = preco;
+            }
+        }
+
+        // ======================================
+        // FILTRAR PRODUTOS PELA EMPRESA
+        // ======================================
+
+        function filtrarProdutos() {
+            const empresaId = campoEmpresa.value;
+
+            const camposProduto = container.querySelectorAll(
+                'select[name$="-produto"]'
+            );
+
+            camposProduto.forEach(function (campo) {
+                Array.from(campo.options).forEach(function (opcao) {
+
+                    if (!opcao.value) {
+                        opcao.hidden = false;
+                        opcao.disabled = false;
+                        return;
+                    }
+
+                    const empresas = (
+                        opcao.dataset.empresas || ''
+                    ).split(',');
+
+                    const pertenceEmpresa = empresas.includes(empresaId);
+
+                    opcao.hidden = !empresaId || !pertenceEmpresa;
+                    opcao.disabled = !empresaId || !pertenceEmpresa;
+                });
+
+                const selecionada = campo.selectedOptions[0];
+
+                if (
+                    selecionada &&
+                    selecionada.value &&
+                    !selecionada.dataset.empresas?.split(',').includes(empresaId)
+                ) {
+                    campo.value = '';
+                }
+
+                // Atualizar o preço conforme a empresa selecionada.
+                preencherPreco(campo);
+            });
+        }
+
+        // ======================================
+        // SELECIONAR PRODUTO
+        // ======================================
+
+        container.addEventListener('change', function (event) {
+            if (event.target.matches('select[name$="-produto"]')) {
+                preencherPreco(event.target);
+            }
+        });
+
+        // ======================================
+        // ADICIONAR PRODUTO
+        // ======================================
+
+        if (container && botaoAdicionar && template && totalForms) {
+
+            botaoAdicionar.addEventListener('click', function () {
+                const numero = Number(totalForms.value);
+
+                const novoFormulario = document.createElement('div');
+
+                novoFormulario.innerHTML = template.innerHTML.replaceAll(
+                    '__prefix__',
+                    numero
+                ).trim();
+
+                const novoProduto = novoFormulario.firstElementChild;
+
+                container.appendChild(novoProduto);
+
+                totalForms.value = numero + 1;
+
+                filtrarProdutos();
+            });
+
+            // ======================================
+            // REMOVER PRODUTO
+            // ======================================
+
+            container.addEventListener('click', function (event) {
+                if (event.target.closest('.remover-produto')) {
+
+                    const produto = event.target.closest('.produto-form');
+
+                    const campoDelete = produto.querySelector(
+                        'input[name$="-DELETE"]'
+                    );
+
+                    if (campoDelete) {
+                        campoDelete.checked = true;
+                        produto.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // ======================================
+        // ALTERAÇÃO DA EMPRESA
+        // ======================================
+
+        campoEmpresa.addEventListener('change', filtrarProdutos);
+
+        // Executar ao carregar a página.
+        filtrarProdutos();
+    </script>
+</body>
+
+</html>

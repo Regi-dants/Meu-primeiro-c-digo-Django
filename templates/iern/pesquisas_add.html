@@ -1,0 +1,747 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Pesquisa - IERN Finance</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="{% static 'base/variaveis-reset.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/nav-bar.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/botoes.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/tabelas.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/formularios.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/modal.css' %}">
+    <link rel="stylesheet" href="{% static 'componentes/telas-prototipo.css' %}">
+    <link rel="stylesheet" href="{% static 'responsividade.css' %}">
+    <link rel="stylesheet" href="{% static 'paginas/dashboard.css' %}">
+
+    <style>
+        .form-pesquisa {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .campo-formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo-formulario label {
+            font-weight: 600;
+        }
+
+        .campo-formulario textarea {
+            resize: vertical;
+        }
+
+        .orientacao-campo {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .erro-campo {
+            color: #dc3545;
+            font-size: 13px;
+        }
+
+        .alerta-formulario {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        /* SELETOR DE EMPRESAS */
+
+        .seletor-empresas {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .barra-busca-empresas {
+            position: relative;
+        }
+
+        .barra-busca-empresas i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.6;
+        }
+
+        .barra-busca-empresas input {
+            width: 100%;
+            padding: 11px 12px 11px 38px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .barra-busca-empresas input:focus {
+            border-color: #3978c5;
+        }
+
+        .cabecalho-empresas {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .contador-empresas {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #eeeeee;
+            color: #444;
+        }
+
+        .contador-empresas.valido {
+            background: #d8f3df;
+            color: #176b32;
+        }
+
+        .lista-empresas {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 3px;
+        }
+
+        .empresa-opcao {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.15s;
+            background: #fff;
+        }
+
+        .empresa-opcao:hover {
+            border-color: #3978c5;
+            background: #f5f9ff;
+        }
+
+        .empresa-opcao.selecionada {
+            border-color: #3978c5;
+            background: #edf5ff;
+        }
+
+        .empresa-opcao input {
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            accent-color: #3978c5;
+            flex-shrink: 0;
+        }
+
+        .empresa-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .empresa-nome {
+            font-weight: 600;
+        }
+
+        .empresa-cnpj {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .empresas-vazio {
+            padding: 20px;
+            text-align: center;
+            border: 1px dashed #ccc;
+            border-radius: 7px;
+            font-size: 13px;
+            opacity: 0.75;
+        }
+
+        .mensagem-minimo {
+            font-size: 13px;
+            color: #b7791f;
+        }
+
+        .mensagem-minimo.valido {
+            color: #176b32;
+        }
+
+        .acoes-formulario {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .acoes-formulario {
+                flex-direction: column;
+            }
+
+            .acoes-formulario a,
+            .acoes-formulario button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body data-protegida="true">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <div class="logo"><b>☀</b><span>i</span>ERN</div>
+        </div>
+
+        <nav class="menu">
+
+            <a class="menu-item" href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-house"></i>Dashboard
+            </a>
+
+            <a class="menu-item" href="{% url 'recursos' %}">
+                <i class="fa-solid fa-sack-dollar"></i>Recursos
+            </a>
+
+            <a class="menu-item active" href="{% url 'pesquisas' %}">
+                <i class="fa-solid fa-magnifying-glass-dollar"></i>Pesquisas
+            </a>
+
+            <a class="menu-item" href="{% url 'compras' %}">
+                <i class="fa-solid fa-cart-shopping"></i>Compras
+            </a>
+
+            <a class="menu-item" href="{% url 'produtos' %}">
+                <i class="fa-solid fa-box"></i>Produtos
+            </a>
+
+            <a class="menu-item" href="{% url 'relatorios' %}">
+                <i class="fa-solid fa-chart-column"></i>Relatórios
+            </a>
+
+            <a class="menu-item" href="{% url 'notasfiscais' %}">
+                <i class="fa-solid fa-file-invoice"></i>Notas Fiscais
+            </a>
+
+            {% if pode_gerenciar_usuarios %}
+            <a class="menu-item" href="{% url 'usuarios' %}"><i class="fa-solid fa-users-gear"></i>Gerenciar
+                Usuários</a>
+                {% endif %}
+
+            <a class="menu-item" href="{% url 'configuracoes' %}">
+                <i class="fa-solid fa-gear"></i>Configurações
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <!-- BARRA SUPERIOR -->
+   <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="top-actions">
+            <span class="user-name-top">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+
+            <span class="badge-admin">
+                {% for grupo in request.user.groups.all %}
+                {{ grupo.name }}
+                {% empty %}
+                Sem perfil
+                {% endfor %}
+            </span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button class="btn btn-secondary" type="submit">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair
+                </button>
+            </form>
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main">
+
+        <div class="form-container">
+
+            <h2>Nova Pesquisa de Preços</h2>
+
+            <p>
+                Cadastre uma pesquisa, selecione o produto e escolha as empresas
+                participantes.
+            </p>
+
+
+            <form method="POST" class="form-pesquisa" id="formPesquisa">
+
+                {% csrf_token %}
+
+
+                <!-- ERROS GERAIS -->
+                {% if form.non_field_errors %}
+
+                <div class="alerta-formulario alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+
+                {% endif %}
+
+
+                <hr>
+
+                <h4>Informações da pesquisa</h4>
+
+
+                <!-- PRODUTO -->
+                <div class="campo-formulario">
+
+                    {{ form.produto.label_tag }}
+
+                    {{ form.produto }}
+
+                    {% if form.produto.errors %}
+                    <div class="erro-campo">
+                        {{ form.produto.errors }}
+                    </div>
+                    {% endif %}
+
+                    <span class="orientacao-campo">
+                        Selecione o produto que será avaliado nesta pesquisa.
+                    </span>
+
+                </div>
+
+
+                <hr>
+
+                <h4>Empresas participantes</h4>
+
+                <p class="orientacao-campo">
+                    Selecione pelo menos três empresas. Somente empresas
+                    adimplentes que possuem uma oferta para o produto escolhido
+                    estarão disponíveis.
+                </p>
+
+
+                <!-- SELETOR PERSONALIZADO -->
+                <div class="campo-formulario">
+
+                    {{ form.empresas.label_tag }}
+
+                    <!-- CAMPO ORIGINAL DO DJANGO -->
+                    <div hidden>
+                        {{ form.empresas }}
+                    </div>
+
+                    <!-- BUSCA -->
+                    <div class="seletor-empresas">
+
+                        <div class="barra-busca-empresas">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="text"
+                                id="buscaEmpresa"
+                                placeholder="Buscar empresa pelo nome..."
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <!-- CONTADOR -->
+                        <div class="cabecalho-empresas">
+
+                            <strong>Empresas disponíveis</strong>
+
+                            <span class="contador-empresas" id="contadorEmpresas">
+                                0 selecionadas
+                            </span>
+
+                        </div>
+
+
+                        <!-- LISTA -->
+                        <div class="lista-empresas" id="listaEmpresas">
+
+                            <div class="empresas-vazio">
+                                Selecione um produto para visualizar as empresas disponíveis.
+                            </div>
+
+                        </div>
+
+
+                        <span class="mensagem-minimo" id="mensagemMinimo">
+                            Selecione pelo menos três empresas.
+                        </span>
+
+                    </div>
+
+
+                    {% if form.empresas.errors %}
+                    <div class="erro-campo">
+                        {{ form.empresas.errors }}
+                    </div>
+                    {% endif %}
+
+                </div>
+
+
+                <hr>
+
+                <h4>Observações</h4>
+
+
+                <!-- OBSERVAÇÕES -->
+                <div class="campo-formulario">
+
+                    {{ form.observacoes.label_tag }}
+
+                    {{ form.observacoes }}
+
+                    {% if form.observacoes.errors %}
+                    <div class="erro-campo">
+                        {{ form.observacoes.errors }}
+                    </div>
+                    {% endif %}
+
+                    <span class="orientacao-campo">
+                        Campo opcional para registrar informações adicionais
+                        sobre a pesquisa.
+                    </span>
+
+                </div>
+
+
+                <!-- BOTÕES -->
+                <div class="acoes-formulario">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-check"></i>
+                        Criar Pesquisa
+                    </button>
+
+                    <a href="{% url 'pesquisas' %}" class="btn btn-secondary">
+                        <i class="fa-solid fa-xmark"></i>
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const campoProduto = document.getElementById('id_produto');
+        const campoEmpresas = document.getElementById('id_empresas');
+        const listaEmpresas = document.getElementById('listaEmpresas');
+        const buscaEmpresa = document.getElementById('buscaEmpresa');
+        const contadorEmpresas = document.getElementById('contadorEmpresas');
+        const mensagemMinimo = document.getElementById('mensagemMinimo');
+        const formPesquisa = document.getElementById('formPesquisa');
+
+        let empresasDisponiveis = [];
+
+
+        // ======================================
+        // CONTADOR DE EMPRESAS
+        // ======================================
+
+        function atualizarContador() {
+
+            const quantidade = Array.from(campoEmpresas.options)
+                .filter(opcao => opcao.selected)
+                .length;
+
+            contadorEmpresas.textContent =
+                `${quantidade} selecionada${quantidade !== 1 ? 's' : ''}`;
+
+            const minimoAtingido = quantidade >= 3;
+
+            contadorEmpresas.classList.toggle(
+                'valido',
+                minimoAtingido
+            );
+
+            mensagemMinimo.classList.toggle(
+                'valido',
+                minimoAtingido
+            );
+
+            mensagemMinimo.textContent = minimoAtingido
+                ? 'Quantidade mínima de empresas atingida.'
+                : `Selecione mais ${3 - quantidade} empresa(s).`;
+        }
+
+
+        // ======================================
+        // CRIAR ITEM DA EMPRESA
+        // ======================================
+
+        function criarOpcaoEmpresa(empresa) {
+
+            const label = document.createElement('label');
+
+            label.className = 'empresa-opcao';
+
+            const checkbox = document.createElement('input');
+
+            checkbox.type = 'checkbox';
+            checkbox.value = empresa.id;
+
+            const info = document.createElement('div');
+
+            info.className = 'empresa-info';
+
+            const nome = document.createElement('span');
+
+            nome.className = 'empresa-nome';
+            nome.textContent = empresa.nome;
+
+            const cnpj = document.createElement('span');
+
+            cnpj.className = 'empresa-cnpj';
+            cnpj.textContent = empresa.cnpj || 'CNPJ não informado';
+
+            info.appendChild(nome);
+            info.appendChild(cnpj);
+
+            label.appendChild(checkbox);
+            label.appendChild(info);
+
+            const opcaoOriginal = Array.from(campoEmpresas.options)
+                .find(opcao => opcao.value === String(empresa.id));
+
+            if (opcaoOriginal && opcaoOriginal.selected) {
+                checkbox.checked = true;
+                label.classList.add('selecionada');
+            }
+
+            checkbox.addEventListener('change', function () {
+
+                if (opcaoOriginal) {
+                    opcaoOriginal.selected = checkbox.checked;
+                }
+
+                label.classList.toggle(
+                    'selecionada',
+                    checkbox.checked
+                );
+
+                atualizarContador();
+            });
+
+            return label;
+        }
+
+
+        // ======================================
+        // RENDERIZAR EMPRESAS
+        // ======================================
+
+        function renderizarEmpresas() {
+
+            listaEmpresas.innerHTML = '';
+
+            const termo = buscaEmpresa.value
+                .trim()
+                .toLowerCase();
+
+            const empresasFiltradas = empresasDisponiveis.filter(empresa =>
+                empresa.nome.toLowerCase().includes(termo)
+            );
+
+            if (empresasFiltradas.length === 0) {
+
+                const vazio = document.createElement('div');
+
+                vazio.className = 'empresas-vazio';
+
+                vazio.textContent = termo
+                    ? 'Nenhuma empresa encontrada.'
+                    : 'Nenhuma empresa disponível para este produto.';
+
+                listaEmpresas.appendChild(vazio);
+
+                return;
+            }
+
+            empresasFiltradas.forEach(empresa => {
+                listaEmpresas.appendChild(
+                    criarOpcaoEmpresa(empresa)
+                );
+            });
+        }
+
+
+        // ======================================
+        // CARREGAR EMPRESAS DO PRODUTO
+        // ======================================
+
+        function carregarEmpresas(preservarSelecoes = false) {
+
+            const produtoSelecionado = campoProduto.selectedOptions[0];
+
+            // Guardar seleções anteriores, se necessário.
+            const idsSelecionados = preservarSelecoes
+                ? new Set(
+                    Array.from(campoEmpresas.options)
+                        .filter(opcao => opcao.selected)
+                        .map(opcao => opcao.value)
+                )
+                : new Set();
+
+            // Limpar seleções.
+            Array.from(campoEmpresas.options).forEach(opcao => {
+                opcao.selected = false;
+            });
+
+            empresasDisponiveis = [];
+            buscaEmpresa.value = '';
+
+            if (!produtoSelecionado || !produtoSelecionado.value) {
+
+                listaEmpresas.innerHTML = `
+                    <div class="empresas-vazio">
+                        Selecione um produto para visualizar as empresas disponíveis.
+                    </div>
+                `;
+
+                atualizarContador();
+
+                return;
+            }
+
+            const idsEmpresas = (
+                produtoSelecionado.dataset.empresas || ''
+            ).split(',').filter(Boolean);
+
+            let cnpjs = {};
+
+            try {
+                cnpjs = JSON.parse(
+                    produtoSelecionado.dataset.cnpjs || '{}'
+                );
+            } catch (erro) {
+                console.error('Erro ao carregar os CNPJs das empresas:', erro);
+            }
+
+            idsEmpresas.forEach(id => {
+
+                const opcaoEmpresa = Array.from(campoEmpresas.options)
+                    .find(opcao => opcao.value === id);
+
+                if (!opcaoEmpresa) {
+                    return;
+                }
+
+                // Restaurar somente seleções válidas para o produto atual.
+                if (idsSelecionados.has(id)) {
+                    opcaoEmpresa.selected = true;
+                }
+
+                empresasDisponiveis.push({
+                    id: id,
+                    nome: opcaoEmpresa.textContent.trim(),
+                    cnpj: cnpjs[id] || ''
+                });
+
+            });
+
+            renderizarEmpresas();
+
+            atualizarContador();
+        }
+
+
+        // ======================================
+        // BUSCAR EMPRESAS
+        // ======================================
+
+        buscaEmpresa.addEventListener('input', renderizarEmpresas);
+
+
+        // ======================================
+        // ALTERAR PRODUTO
+        // ======================================
+
+        campoProduto.addEventListener('change', function () {
+
+            // Ao trocar o produto, as seleções anteriores são descartadas.
+            carregarEmpresas(false);
+
+        });
+
+
+        // ======================================
+        // ENVIO DO FORMULÁRIO
+        // ======================================
+
+        formPesquisa.addEventListener('submit', function (event) {
+
+            const quantidade = Array.from(campoEmpresas.options)
+                .filter(opcao => opcao.selected)
+                .length;
+
+            if (quantidade < 3) {
+
+                event.preventDefault();
+
+                mensagemMinimo.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+
+            }
+
+        });
+
+
+        // ======================================
+        // INICIALIZAÇÃO
+        // ======================================
+
+        // Preserva seleções quando o formulário retorna com erros.
+        carregarEmpresas(true);
+
+    </script>
+
+</body>
+</html>

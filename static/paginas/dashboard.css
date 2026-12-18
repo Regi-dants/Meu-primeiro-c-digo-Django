@@ -1,0 +1,186 @@
+/* =====================================
+   VISUALIZAÇÃO DE EMPRESA
+===================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.section-heading h3 {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.box + .box {
+    margin-top: 24px;
+}
+
+.box .table-wrap {
+    width: 100%;
+}
+
+.box table {
+    width: 100%;
+}
+
+.box th {
+    width: 190px;
+    white-space: nowrap;
+}
+
+.box td {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .box th {
+        width: 130px;
+        white-space: normal;
+    }
+}
+
+/* =====================================
+   PAGINAÇÃO
+===================================== */
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.paginacao a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #3f8abd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.paginacao a:hover {
+    background: #eaf4fb;
+    border-color: #3f8abd;
+}
+
+.paginacao a.ativo {
+    background: #3f8abd;
+    border-color: #3f8abd;
+    color: #ffffff;
+}
+
+.paginacao .paginacao-seta {
+    font-size: 12px;
+}
+
+
+/* =====================================
+   AÇÕES — GERENCIAR USUÁRIOS
+===================================== */
+
+.acoes-usuario {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.acoes-usuario form {
+    margin: 0;
+}
+
+.acoes-usuario .btn-editar,
+.acoes-usuario .btn-redefinir-senha,
+.acoes-usuario .btn-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* EDITAR */
+.acoes-usuario .btn-editar {
+    background: #eaf4fb;
+    color: #2876ad;
+    border-color: #c9e1f2;
+}
+
+.acoes-usuario .btn-editar:hover {
+    background: #d8ebf8;
+}
+
+/* REDEFINIR SENHA */
+.acoes-usuario .btn-redefinir-senha {
+    background: #f1f3f5;
+    color: #495057;
+    border-color: #dce1e6;
+}
+
+.acoes-usuario .btn-redefinir-senha:hover {
+    background: #e3e7eb;
+}
+
+/* DESATIVAR */
+.acoes-usuario .btn-desativar {
+    background: #fdeaea;
+    color: #c62828;
+    border-color: #f5c6c6;
+}
+
+.acoes-usuario .btn-desativar:hover {
+    background: #fbd5d5;
+}
+
+/* ATIVAR */
+.acoes-usuario .btn-ativar {
+    background: #e7f6ec;
+    color: #218838;
+    border-color: #bfe5ca;
+}
+
+.acoes-usuario .btn-ativar:hover {
+    background: #d2efdc;
+}
